@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giáo Trình Toàn Tập: Lập Trình C#, OOP, SOLID &amp; Design Patterns</title>
+<style>
+  :root {
+    --primary: #1d4ed8;
+    --primary-dark: #1e3a8a;
+    --accent: #0284c7;
+    --bg: #f8fafc;
+    --paper: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --code-bg: #0f172a;
+    --code-text: #e2e8f0;
+    --toc-w: 280px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    display: flex;
+  }
+
+  /* Left Interactive Table of Contents */
+  .toc-sidebar {
+    width: var(--toc-w);
+    height: 100vh;
+    position: fixed;
+    top: 0; left: 0;
+    background: #0f172a;
+    color: #cbd5e1;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #1e293b;
+    z-index: 30;
+  }
+  .toc-header {
+    padding: 18px 18px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .toc-header h3 { margin: 0; color: #fff; font-size: 14.5px; font-weight: 800; line-height: 1.35; }
+  .toc-header span { font-size: 11px; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; }
+  .toc-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 10px;
+  }
+  .toc-link {
+    display: block;
+    padding: 8px 10px;
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 13px;
+    border-radius: 7px;
+    margin-bottom: 3px;
+    transition: all 0.15s;
+  }
+  .toc-link:hover { background: rgba(56,189,248,0.14); color: #fff; }
+  .toc-link.sub { padding-left: 22px; font-size: 12px; color: #94a3b8; }
+  .toc-footer {
+    padding: 12px 14px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    gap: 8px;
+  }
+  .btn-print {
+    width: 100%;
+    padding: 9px 12px;
+    background: linear-gradient(135deg, #2563eb, #0284c7);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .btn-print:hover { opacity: 0.92; }
+
+  /* Reading Progress Bar */
+  .progress-bar {
+    position: fixed;
+    top: 0; left: var(--toc-w); right: 0;
+    height: 4px;
+    background: #e2e8f0;
+    z-index: 40;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #2563eb, #06b6d4);
+    transition: width 0.1s;
+  }
+
+  /* Main Book Content */
+  .book-main {
+    margin-left: var(--toc-w);
+    flex: 1;
+    padding: 32px 36px 80px;
+    max-width: calc(100% - var(--toc-w));
+  }
+  .book-container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(15,23,42,0.06);
+    padding: 48px 54px;
+  }
+
+  /* Cover Page */
+  .cover-page {
+    background: linear-gradient(145deg, #0b1120 0%, #1e3a8a 60%, #0369a1 100%);
+    color: #fff;
+    border-radius: 14px;
+    padding: 52px 44px;
+    margin-bottom: 42px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover-badge {
+    display: inline-block;
+    background: rgba(56,189,248,0.2);
+    border: 1px solid rgba(147,197,253,0.35);
+    color: #bae6fd;
+    padding: 5px 14px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin-bottom: 18px;
+  }
+  .cover-page h1 {
+    font-size: 32px;
+    line-height: 1.25;
+    margin: 0 0 14px;
+    font-weight: 800;
+    color: #fff;
+  }
+  .cover-subtitle { font-size: 16px; color: #dbeafe; margin-bottom: 28px; }
+  .cover-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    border-top: 1px solid rgba(255,255,255,0.18);
+    padding-top: 20px;
+    font-size: 13.5px;
+    color: #e0f2fe;
+  }
+
+  /* Typography */
+  section.chapter {
+    padding-top: 28px;
+    margin-top: 40px;
+    border-top: 2px solid #e2e8f0;
+  }
+  .chapter-tag {
+    display: inline-block;
+    background: #eff6ff;
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 12px;
+    padding: 3px 11px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+  }
+  h2 {
+    font-size: 24px;
+    color: #0f172a;
+    margin: 0 0 16px;
+    line-height: 1.3;
+  }
+  h3 {
+    font-size: 17.5px;
+    color: var(--primary-dark);
+    margin: 26px 0 10px;
+    border-left: 4px solid var(--primary);
+    padding-left: 10px;
+  }
+  h4 { font-size: 15px; color: #334155; margin: 18px 0 6px; }
+  p { margin: 0 0 13px; text-align: justify; }
+  ul, ol { margin: 0 0 16px; padding-left: 24px; }
+  li { margin-bottom: 6px; }
+
+  /* Code Blocks */
+  code {
+    background: #f1f5f9;
+    color: #0f172a;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Cascadia Code', Consolas, monospace;
+    font-size: 13px;
+  }
+  pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 18px 20px;
+    border-radius: 10px;
+    overflow-x: auto;
+    font-family: 'Cascadia Code', Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.58;
+    margin: 14px 0 20px;
+    border: 1px solid #1e293b;
+  }
+  pre code { background: transparent; color: inherit; padding: 0; font-size: inherit; }
+
+  /* Callout Boxes */
+  .callout {
+    padding: 15px 18px;
+    border-radius: 10px;
+    margin: 18px 0;
+    font-size: 14.5px;
+  }
+  .callout-info { background: #eff6ff; border-left: 4px solid #2563eb; color: #1e3a8a; }
+  .callout-warn { background: #fffbeb; border-left: 4px solid #f59e0b; color: #78350f; }
+  .callout-tip  { background: #ecfdf5; border-left: 4px solid #10b981; color: #065f46; }
+  .callout-bad  { background: #fef2f2; border-left: 4px solid #ef4444; color: #991b1b; }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 22px;
+    font-size: 14px;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #f1f5f9; color: #0f172a; font-weight: 700; }
+  tr:nth-child(even) td { background: #f8fafc; }
+
+  /* Interactive Quiz & Lab Box */
+  .lab-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin: 22px 0;
+  }
+  .lab-box h4 { margin-top: 0; color: var(--primary); }
+  details.quiz {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-top: 10px;
+  }
+  details.quiz summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: #0f172a;
+    font-size: 14px;
+  }
+  details.quiz .ans {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed #cbd5e1;
+    color: #047857;
+    font-size: 13.5px;
+  }
+
+  @media (max-width: 960px) {
+    .toc-sidebar { display: none; }
+    .progress-bar { left: 0; }
+    .book-main { margin-left: 0; max-width: 100%; padding: 16px; }
+    .book-container { padding: 24px 20px; }
+  }
+  @media print {
+    .toc-sidebar, .progress-bar { display: none !important; }
+    .book-main { margin-left: 0; max-width: 100%; padding: 0; }
+    .book-container { box-shadow: none; border: none; padding: 0; }
+    section.chapter { page-break-before: always; border-top: none; }
+    pre { white-space: pre-wrap; word-break: break-word; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LEFT TABLE OF CONTENTS -->
+<aside class="toc-sidebar">
+  <div class="toc-header">
+    <span>Giáo Trình Đại Học • BTEC</span>
+    <h3>Lập Trình C#, OOP, SOLID &amp; Design Patterns</h3>
+  </div>
+  <nav class="toc-list">
+    <a class="toc-link" href="#preface">Lời nói đầu &amp; Hướng dẫn học</a>
+    <a class="toc-link" href="#ch1">Chương 1: Nền tảng C# &amp; .NET CLR</a>
+    <a class="toc-link sub" href="#ch1-1">1.1 Kiến trúc .NET &amp; Bộ nhớ</a>
+    <a class="toc-link sub" href="#ch1-2">1.2 Value vs Reference Types</a>
+    <a class="toc-link sub" href="#ch1-3">1.3 Nullable &amp; Pattern Matching</a>
+    <a class="toc-link" href="#ch2">Chương 2: OOP Chuyên sâu &amp; UML</a>
+    <a class="toc-link sub" href="#ch2-1">2.1 4 Trụ cột OOP trong C#</a>
+    <a class="toc-link sub" href="#ch2-2">2.2 Abstract Class vs Interface</a>
+    <a class="toc-link sub" href="#ch2-3">2.3 Quan hệ giữa các lớp UML</a>
+    <a class="toc-link" href="#ch3">Chương 3: Collections, Generics &amp; LINQ</a>
+    <a class="toc-link sub" href="#ch3-1">3.1 Cấu trúc dữ liệu &amp; Big-O</a>
+    <a class="toc-link sub" href="#ch3-2">3.2 Generics &amp; Delegates</a>
+    <a class="toc-link sub" href="#ch3-3">3.3 LINQ &amp; Exception Handling</a>
+    <a class="toc-link" href="#ch4">Chương 4: 5 Nguyên tắc SOLID</a>
+    <a class="toc-link sub" href="#ch4-s">4.1 SRP – Đơn trách nhiệm</a>
+    <a class="toc-link sub" href="#ch4-o">4.2 OCP – Đóng/Mở</a>
+    <a class="toc-link sub" href="#ch4-l">4.3 LSP – Thay thế Liskov</a>
+    <a class="toc-link sub" href="#ch4-i">4.4 ISP &amp; DIP</a>
+    <a class="toc-link" href="#ch5">Chương 5: Creational Patterns</a>
+    <a class="toc-link sub" href="#ch5-1">5.1 Singleton (Thread-Safe)</a>
+    <a class="toc-link sub" href="#ch5-2">5.2 Factory Method Pattern</a>
+    <a class="toc-link sub" href="#ch5-3">5.3 Builder Pattern</a>
+    <a class="toc-link" href="#ch6">Chương 6: Structural &amp; Behavioral</a>
+    <a class="toc-link sub" href="#ch6-1">6.1 Repository &amp; Unit of Work</a>
+    <a class="toc-link sub" href="#ch6-2">6.2 Strategy Pattern</a>
+    <a class="toc-link sub" href="#ch6-3">6.3 Decorator &amp; Observer</a>
+    <a class="toc-link" href="#ch7">Chương 7: Clean Architecture &amp; Web API</a>
+    <a class="toc-link sub" href="#ch7-1">7.1 Kiến trúc 4 tầng &amp; DI</a>
+    <a class="toc-link sub" href="#ch7-2">7.2 RESTful API &amp; DTO</a>
+    <a class="toc-link sub" href="#ch7-3">7.3 PBKDF2, JWT &amp; RBAC</a>
+    <a class="toc-link" href="#ch8">Chương 8: Async/Await, Testing &amp; Đồ án</a>
+    <a class="toc-link sub" href="#ch8-1">8.1 Async/Await thực chiến</a>
+    <a class="toc-link sub" href="#ch8-2">8.2 Kiểm thử tự động (AAA)</a>
+    <a class="toc-link sub" href="#ch8-3">8.3 Đồ án tổng hợp cuối môn</a>
+    <a class="toc-link" href="#appendix">Phụ lục &amp; Tài liệu tham khảo</a>
+  </nav>
+  <div class="toc-footer">
+    <button class="btn-print" onclick="window.print()">🖨️ In / Lưu PDF Giáo Trình</button>
+  </div>
+</aside>
+
+<!-- TOP READING PROGRESS -->
+<div class="progress-bar"><div class="progress-fill" id="readProgress"></div></div>
+
+<!-- MAIN TEXTBOOK -->
+<main class="book-main">
+  <article class="book-container">
+
+    <!-- COVER PAGE -->
+    <div class="cover-page">
+      <span class="cover-badge">GIÁO TRÌNH CHÍNH THỨC • KHOA CÔNG NGHỆ THÔNG TIN</span>
+      <h1>LẬP TRÌNH C# HƯỚNG ĐỐI TƯỢNG NÂNG CAO, NGUYÊN TẮC SOLID &amp; MẪU THIẾT KẾ PHẦN MỀM</h1>
+      <div class="cover-subtitle">Từ nền tảng ngôn ngữ .NET đến Kiến trúc Clean Architecture, Design Patterns &amp; Hệ thống Quản lý Sinh viên (SIMS) thực tế</div>
+      <div class="cover-meta">
+        <div><strong>Mã học phần:</strong> PROG101 &amp; APDP101</div>
+        <div><strong>Trình độ:</strong> Đại học / BTEC HND Level 5</div>
+        <div><strong>Chủ biên:</strong> Dr. Alan Turing &amp; Bộ môn Kỹ thuật Phần mềm</div>
+        <div><strong>Phiên bản:</strong> Tái bản 2026 (.NET 8/10 • C# 12)</div>
+      </div>
+    </div>
+
+    <!-- PREFACE -->
+    <section id="preface">
+      <h2>Lời Nói Đầu &amp; Hướng Dẫn Sử Dụng Giáo Trình</h2>
+      <p>Cuốn giáo trình này được biên soạn nhằm cung cấp cho sinh viên ngành Kỹ thuật Phần mềm (Software Engineering) một lộ trình học tập <strong>xuyên suốt từ cơ bản đến kiến trúc doanh nghiệp</strong>. Khác với các tài liệu chỉ liệt kê cú pháp rời rạc, mỗi khái niệm trong sách — từ <em>Value/Reference Types, OOP, LINQ</em> cho tới <em>5 nguyên tắc SOLID, Factory, Repository, Strategy, Clean Architecture và Bảo mật JWT</em> — đều được minh họa bằng mã nguồn C# hoàn chỉnh gắn liền với bài toán thực tế: <strong>Hệ thống Quản lý Thông tin Sinh viên (SIMS)</strong>.</p>
+      <div class="callout callout-info">
+        <strong>Cách học hiệu quả với giáo trình này:</strong>
+        <ol style="margin-top:6px; margin-bottom:0;">
+          <li>Đọc kỹ phần phân tích bản chất và so sánh <em>Bad Code vs Good Code</em> ở từng chương.</li>
+          <li>Tự gõ lại các đoạn mã nguồn C# trên Visual Studio / VS Code và chạy thử, tuyệt đối không chỉ đọc lướt.</li>
+          <li>Hoàn thành phần <strong>Câu hỏi tự kiểm tra</strong> (bấm mở đáp án để đối chiếu) và <strong>Bài tập thực hành</strong> cuối mỗi chương trước khi chuyển sang chương tiếp theo.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHƯƠNG 1 -->
+    <!-- ===================================================================== -->
+    <section class="chapter" id="ch1">
+      <span class="chapter-tag">Chương 1</span>
+      <h2>Nền Tảng Ngôn Ngữ C# &amp; Hệ Thống Kiểu Dữ Liệu Trong .NET</h2>
+
+      <h3 id="ch1-1">1.1. Kiến trúc thực thi của .NET (CLR, IL, JIT &amp; Garbage Collector)</h3>
+      <p>Khi bạn biên dịch một chương trình C# bằng lệnh <code>dotnet build</code>, trình biên dịch Roslyn không dịch thẳng sang mã máy (Native Machine Code) mà dịch sang ngôn ngữ trung gian gọi là <strong>IL (Intermediate Language)</strong> đóng gói trong tệp <code>.dll</code>. Khi chạy ứng dụng (<code>dotnet run</code>), <strong>CLR (Common Language Runtime)</strong> nạp tệp IL và sử dụng trình biên dịch <strong>JIT (Just-In-Time Compiler)</strong> để dịch từng phương thức sang mã máy tối ưu cho CPU hiện tại (x64 hoặc ARM64).</p>
+      <p>Bộ thu gom rác <strong>Garbage Collector (GC)</strong> của .NET quản lý tự động việc giải phóng bộ nhớ trên vùng nhớ Heap thông qua cơ chế 3 thế hệ (Generation 0, Generation 1, Generation 2), giúp lập trình viên tránh được hầu hết lỗi rò rỉ bộ nhớ (Memory Leak) và con trỏ treo như trong C/C++.</p>
+
+      <h3 id="ch1-2">1.2. Kiểu Giá trị (Value Types) vs Kiểu Tham chiếu (Reference Types)</h3>
+      <p>Hiểu rõ sự khác biệt giữa bộ nhớ <strong>Stack</strong> và <strong>Heap</strong> là nền tảng để tránh lỗi truyền tham số và tối ưu hiệu năng ứng dụng:</p>
+      <table>
+        <thead>
+          <tr><th>Tiêu chí</th><th>Value Types (Kiểu giá trị)</th><th>Reference Types (Kiểu tham chiếu)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Đại diện</td><td><code>int, double, decimal, bool, char, struct, enum</code></td><td><code>class, interface, string, array, delegate, record class</code></td></tr>
+          <tr><td>Nơi lưu trữ</td><td>Trực tiếp trên <strong>Stack</strong> (hoặc nằm nội tuyến bên trong đối tượng cha trên Heap)</td><td>Biến tham chiếu nằm trên Stack, dữ liệu đối tượng thật nằm trên <strong>Heap</strong></td></tr>
+          <tr><td>Phép gán (<code>b = a</code>)</td><td>Sao chép <strong>toàn bộ giá trị</strong>. Sửa <code>b</code> không ảnh hưởng <code>a</code>.</td><td>Sao chép <strong>địa chỉ tham chiếu</strong>. Sửa thuộc tính qua <code>b</code> sẽ thay đổi cả <code>a</code>.</td></tr>
+          <tr><td>Giá trị mặc định</td><td><code>0, false</code> (không thể <code>null</code> trừ khi dùng <code>int?</code>)</td><td><code>null</code></td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout-warn">
+        <strong>Lưu ý cực kỳ quan trọng về Tiền tệ &amp; Chuỗi:</strong>
+        <ul style="margin-top:6px; margin-bottom:0;">
+          <li><strong>Luôn dùng <code>decimal</code> cho Học phí/Tiền tệ</strong>, không dùng <code>double</code> (vì <code>0.1 + 0.2 == 0.30000000000000004</code> trong hệ nhị phân IEEE 754).</li>
+          <li><strong><code>string</code> là Immutable (bất biến):</strong> Mỗi lần nối chuỗi bằng dấu <code>+</code> trong vòng lặp 10.000 lần sẽ cấp phát 10.000 đối tượng mới trên Heap. Hãy dùng <code>StringBuilder</code> khi ghép chuỗi lớn (ví dụ: xuất file CSV danh sách sinh viên).</li>
+        </ul>
+      </div>
+
+      <h3 id="ch1-3">1.3. Nullable Reference Types &amp; Pattern Matching (C# hiện đại)</h3>
+      <p>Từ C# 8 trở đi, trình biên dịch hỗ trợ phân biệt rõ biến có thể null (<code>string?</code>) và không được phép null (<code>string</code>), kết hợp với <code>switch expression</code> giúp viết logic xếp loại học lực cực kỳ ngắn gọn và an toàn:</p>
+<pre><code>// Ví dụ: Tính xếp loại học lực chuẩn BTEC hỗ trợ thang 10 &amp; thang 100 bằng Switch Expression
+public static string ClassifyGrade(double? rawScore)
+{
+    if (!rawScore.HasValue) return "Chưa có điểm";
+
+    double score10 = rawScore.Value &gt; 10.0 ? rawScore.Value / 10.0 : rawScore.Value;
+
+    return score10 switch
+    {
+        &gt;= 8.0 =&gt; "Distinction",
+        &gt;= 6.5 =&gt; "Merit",
+        &gt;= 4.0 =&gt; "Pass",
+        _      =&gt; "Fail"
+    };
+}
+
+// Sử dụng toán tử ?? (Null-Coalescing) và ?. (Null-Conditional)
+string studentName = user?.FullName ?? "Sinh viên ẩn danh";</code></pre>
+
+      <div class="lab-box">
+        <h4>📝 Bài tập &amp; Câu hỏi ôn tập Chương 1</h4>
+        <p><strong>Bài tập 1.1:</strong> Viết hàm <code>CalculateTuition(int credits, decimal pricePerCredit, decimal scholarshipPercent)</code> sử dụng kiểu <code>decimal</code>, đảm bảo kết quả làm tròn chuẩn kế toán không sai số.</p>
+        <details class="quiz">
+          <summary>Câu hỏi 1: Tại sao khi xuất báo cáo CSV 5.000 dòng sinh viên, ta nên dùng <code>StringBuilder</code> thay vì <code>csv += line</code>?</summary>
+          <div class="ans"><strong>Đáp án:</strong> Vì <code>string</code> là kiểu bất biến (Immutable). Phép <code>+=</code> tạo ra một bản sao chuỗi mới dài hơn ở mỗi vòng lặp (độ phức tạp $O(n^2)$ về bộ nhớ và thời gian), gây áp lực nặng lên Garbage Collector. <code>StringBuilder</code> dùng bộ đệm nội bộ có thể thay đổi nên đạt độ phức tạp $O(n)$.</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHƯƠNG 2 -->
+    <!-- ===================================================================== -->
+    <section class="chapter" id="ch2">
+      <span class="chapter-tag">Chương 2</span>
+      <h2>Lập Trình Hướng Đối Tượng (OOP) Chuyên Sâu &amp; Mô Hình Hóa UML</h2>
+
+      <h3 id="ch2-1">2.1. Phân tích sâu 4 trụ cột của OOP trong C#</h3>
+      <p>Lập trình hướng đối tượng (Object-Oriented Programming) không chỉ là "gom biến và hàm vào một class", mà là nghệ thuật <strong>kiểm soát sự phụ thuộc và bảo vệ tính toàn vẹn của dữ liệu nghiệp vụ (Domain Invariants)</strong>.</p>
+      <ol>
+        <li><strong>Tính Đóng gói (Encapsulation):</strong> Che giấu trạng thái nội bộ (<code>private</code> / <code>protected set</code>) và chỉ cho phép thay đổi thông qua phương thức có kiểm tra hợp lệ. Ví dụ: không thể gán điểm <code>-5</code> hay <code>150</code> cho sinh viên.</li>
+        <li><strong>Tính Kế thừa (Inheritance):</strong> Tái sử dụng thuộc tính chung từ lớp cơ sở (<code>BaseEntity → User → StudentUser</code>) nhưng cần tránh kế thừa quá sâu (&gt; 3 tầng).</li>
+        <li><strong>Tính Đa hình (Polymorphism):</strong> Cùng một lời gọi phương thức <code>user.GetUserSummary()</code> nhưng tại thời điểm chạy (Runtime), đối tượng <code>StudentUser</code> in ra MSSV &amp; Chuyên ngành, còn <code>InstructorUser</code> in ra Khoa &amp; Học vị.</li>
+        <li><strong>Tính Trừu tượng (Abstraction):</strong> Ẩn chi tiết cài đặt phức tạp sau các <code>abstract class</code> hoặc <code>interface</code> gọn gàng.</li>
+      </ol>
+
+<pre><code>public abstract class BaseEntity
+{
+    public Guid Id { get; protected set; } = Guid.NewGuid();
+    public DateTime CreatedAt { get; protected set; } = DateTime.UtcNow;
+}
+
+public abstract class User : BaseEntity
+{
+    public string Email { get; private set; }
+    public string FullName { get; private set; }
+    public bool IsActive { get; private set; } = true;
+
+    protected User(string email, string fullName)
+    {
+        if (string.IsNullOrWhiteSpace(email))
+            throw new ArgumentException("Email không được để trống.");
+        Email = email.Trim().ToLowerInvariant();
+        FullName = fullName.Trim();
+    }
+
+    // Encapsulation: Thay đổi trạng thái có kiểm soát
+    public void LockAccount() =&gt; IsActive = false;
+    public void UnlockAccount() =&gt; IsActive = true;
+
+    // Abstraction &amp; Polymorphism: Bắt buộc mọi lớp con tự định nghĩa
+    public abstract string GetUserSummary();
+}
+
+public class StudentUser : User
+{
+    public string StudentCode { get; }
+    public string Major { get; }
+
+    public StudentUser(string email, string fullName, string code, string major)
+        : base(email, fullName)
+    {
+        StudentCode = code;
+        Major = major;
+    }
+
+    public override string GetUserSummary()
+        =&gt; $"[Sinh viên] {FullName} ({StudentCode}) - Ngành {Major}";
+}</code></pre>
+
+      <h3 id="ch2-2">2.2. Khi nào dùng Abstract Class vs Interface?</h3>
+      <table>
+        <thead>
+          <tr><th>Đặc điểm</th><th>Abstract Class</th><th>Interface</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Quan hệ ngữ nghĩa</td><td><strong>IS-A</strong> (là một loại của): <code>StudentUser</code> <em>is a</em> <code>User</code></td><td><strong>CAN-DO</strong> (có khả năng): <code>EmailService</code> <em>can</em> <code>INotify</code></td></tr>
+          <tr><td>Đa kế thừa</td><td>Một lớp chỉ kế thừa tối đa <strong>1</strong> Abstract Class</td><td>Một lớp có thể cài đặt <strong>nhiều</strong> Interface cùng lúc</td></tr>
+          <tr><td>Constructor &amp; Fields</td><td>Có Constructor, có trường dữ liệu (Fields/State)</td><td>Không có Constructor, không lưu trữ Instance Fields</td></tr>
+          <tr><td>Ứng dụng trong Clean Arch</td><td>Dùng cho <code>BaseEntity</code>, <code>User</code> (chia sẻ state chung)</td><td>Dùng cho mọi hợp đồng tầng Service/Repository (<code>IUserRepository</code>)</td></tr>
+        </tbody>
+      </table>
+
+      <h3 id="ch2-3">2.3. Các mối quan hệ giữa các lớp trong sơ đồ lớp UML 2.5</h3>
+      <ul>
+        <li><strong>Association (Liên kết — <code>───</code>):</strong> Hai lớp có liên hệ với nhau (VD: <code>Instructor</code> giảng dạy <code>ClassSection</code>).</li>
+        <li><strong>Aggregation (Tập hợp yếu — <code>◇───</code>):</strong> Quan hệ "Có chứa" nhưng phần tử con tồn tại độc lập với cha (VD: <code>ClassSection</code> chứa nhiều <code>Student</code>; xóa lớp học phần thì sinh viên vẫn tồn tại).</li>
+        <li><strong>Composition (Kết hợp mạnh — <code>◆───</code>):</strong> Quan hệ sống chết cùng nhau (VD: <code>AttendanceSession</code> chứa nhiều <code>AttendanceRecord</code>; hủy phiên điểm danh thì toàn bộ bản ghi điểm danh của buổi đó bị xóa theo).</li>
+        <li><strong>Dependency (Phụ thuộc — <code>- - &gt;</code>):</strong> Lớp A tạm thời sử dụng lớp B làm tham số phương thức (VD: <code>EnrollmentService</code> sử dụng <code>EnrollStudentDto</code>).</li>
+      </ul>
+
+      <div class="lab-box">
+        <h4>📝 Bài tập &amp; Câu hỏi ôn tập Chương 2</h4>
+        <p><strong>Bài tập 2.1:</strong> Vẽ sơ đồ lớp UML cho 4 thực thể: <code>User</code>, <code>StudentUser</code>, <code>Enrollment</code>, <code>Course</code>, chỉ rõ loại mũi tên quan hệ (Inheritance, Association, Composition) và bản số (<code>1..*</code>).</p>
+        <details class="quiz">
+          <summary>Câu hỏi 2: Quan hệ giữa <code>AttendanceSession</code> và <code>AttendanceRecord</code> là Aggregation hay Composition?</summary>
+          <div class="ans"><strong>Đáp án:</strong> Là <strong>Composition (◆───)</strong>, vì một bản ghi điểm danh (<code>AttendanceRecord</code>) không có ý nghĩa tồn tại nếu không thuộc về một phiên điểm danh (<code>AttendanceSession</code>). Khi hủy phiên điểm danh, tất cả bản ghi con phải bị xóa theo.</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHƯƠNG 3 -->
+    <!-- ===================================================================== -->
+    <section class="chapter" id="ch3">
+      <span class="chapter-tag">Chương 3</span>
+      <h2>Collections, Generics, LINQ &amp; Xử Lý Ngoại Lệ</h2>
+
+      <h3 id="ch3-1">3.1. Lựa chọn cấu trúc dữ liệu chuẩn theo độ phức tạp Big-O</h3>
+      <table>
+        <thead>
+          <tr><th>Collection</th><th>Tìm kiếm</th><th>Thêm phần tử</th><th>Ứng dụng thực tế trong SIMS</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>List&lt;T&gt;</code></td><td>$O(n)$</td><td>$O(1)$ cuối danh sách</td><td>Trả về danh sách DTO có thứ tự, phân trang</td></tr>
+          <tr><td><code>Dictionary&lt;K,V&gt;</code></td><td>$O(1)$</td><td>$O(1)$ trung bình</td><td>Tra cứu nhanh sinh viên theo <code>Guid</code> hoặc <code>StudentCode</code></td></tr>
+          <tr><td><code>ConcurrentDictionary&lt;K,V&gt;</code></td><td>$O(1)$</td><td>$O(1)$ an toàn đa luồng</td><td>Kho lưu trữ In-Memory cho Web API nhiều người truy cập đồng thời</td></tr>
+          <tr><td><code>HashSet&lt;T&gt;</code></td><td>$O(1)$</td><td>$O(1)$</td><td>Kiểm tra trùng lặp, tập mã môn tiên quyết đã qua</td></tr>
+        </tbody>
+      </table>
+
+      <h3 id="ch3-2">3.2. Generics &amp; Ràng buộc kiểu (Generic Constraints)</h3>
+      <p>Generics giúp ta viết một lớp dùng chung cho nhiều kiểu dữ liệu mà vẫn đảm bảo <strong>Type Safety</strong> tại thời điểm biên dịch (không cần ép kiểu <code>object</code> gây Boxing/Unboxing):</p>
+<pre><code>// Ràng buộc T phải kế thừa BaseEntity nên bên trong hàm chắc chắn có thuộc tính entity.Id
+public interface IRepository&lt;T&gt; where T : BaseEntity
+{
+    Task&lt;T?&gt; GetByIdAsync(Guid id);
+    Task&lt;IReadOnlyList&lt;T&gt;&gt; GetAllAsync();
+    Task&lt;IReadOnlyList&lt;T&gt;&gt; FindAsync(Func&lt;T, bool&gt; predicate);
+    Task&lt;T&gt; AddAsync(T entity);
+    Task&lt;T&gt; UpdateAsync(T entity);
+    Task&lt;bool&gt; DeleteAsync(Guid id);
+}</code></pre>
+
+      <h3 id="ch3-3">3.3. LINQ Chuyên sâu &amp; Deferred Execution</h3>
+      <p>Một khái niệm hay bị hỏi khi phỏng vấn .NET là <strong>Deferred Execution (Thực thi trì hoãn)</strong>: các toán tử LINQ như <code>.Where()</code>, <code>.Select()</code>, <code>.OrderBy()</code> chỉ xây dựng câu truy vấn chứ chưa chạy ngay, cho tới khi bạn gọi <code>.ToList()</code>, <code>.Count()</code>, <code>.FirstOrDefault()</code> hoặc duyệt bằng <code>foreach</code>.</p>
+<pre><code>// Phân tích thống kê sinh viên theo Chuyên ngành &amp; tính GPA trung bình bằng LINQ
+var majorStats = students
+    .Where(s =&gt; s.StudyStatus == "Active")
+    .GroupBy(s =&gt; s.Major)
+    .Select(g =&gt; new
+    {
+        MajorName = g.Key,
+        StudentCount = g.Count(),
+        AverageGpa = Math.Round(g.Average(x =&gt; x.GPA), 2),
+        TopStudent = g.OrderByDescending(x =&gt; x.GPA).First().FullName
+    })
+    .OrderByDescending(x =&gt; x.StudentCount)
+    .ToList(); // &lt;-- Thời điểm truy vấn thực sự thực thi (Immediate Execution)</code></pre>
+
+      <div class="lab-box">
+        <h4>📝 Bài tập &amp; Câu hỏi ôn tập Chương 3</h4>
+        <p><strong>Bài tập 3.1:</strong> Viết truy vấn LINQ tìm 3 sinh viên có GPA cao nhất ngành <em>Software Engineering</em> đang ở trạng thái <code>Active</code> và không có môn nào bị <code>Fail</code>.</p>
+        <details class="quiz">
+          <summary>Câu hỏi 3: Vì sao <code>Repository&lt;T&gt;</code> trong ứng dụng ASP.NET Core Web API nên dùng <code>ConcurrentDictionary</code> thay vì <code>Dictionary</code> thường?</summary>
+          <div class="ans"><strong>Đáp án:</strong> Vì ASP.NET Core xử lý nhiều HTTP Request song song trên nhiều Thread khác nhau. <code>Dictionary&lt;K,V&gt;</code> không an toàn luồng (Thread-safe), nếu 2 request cùng ghi đồng thời sẽ gây hỏng cấu trúc dữ liệu hoặc ném <code>InvalidOperationException</code>. <code>ConcurrentDictionary</code> đảm bảo an toàn đa luồng ở mức tinh vi (fine-grained locking).</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHƯƠNG 4 -->
+    <!-- ===================================================================== -->
+    <section class="chapter" id="ch4">
+      <span class="chapter-tag">Chương 4</span>
+      <h2>5 Nguyên Tắc Thiết Kế Phần Mềm SOLID</h2>
+      <p>SOLID là tập hợp 5 nguyên tắc thiết kế hướng đối tượng do <strong>Robert C. Martin (Uncle Bob)</strong> tổng hợp, giúp hệ thống phần mềm dễ hiểu, dễ mở rộng, dễ kiểm thử và chống lại sự xuống cấp kiến trúc theo thời gian.</p>
+
+      <h3 id="ch4-s">4.1. S – Single Responsibility Principle (Nguyên tắc Đơn trách nhiệm)</h3>
+      <p><em>"Một module hoặc class chỉ nên có một, và chỉ một, lý do duy nhất để thay đổi."</em></p>
+      <div class="callout callout-bad">
+        <strong>Dấu hiệu vi phạm (Code Smell):</strong> Một lớp <code>StudentManager</code> dài 1.500 dòng vừa kết nối SQL, vừa băm mật khẩu, vừa tạo JWT, vừa gửi email, vừa xuất file CSV. Khi phòng Kế toán yêu cầu sửa định dạng CSV, bạn vô tình làm hỏng luôn hàm đăng nhập!
+      </div>
+<pre><code>// Tách bạch trách nhiệm theo SRP trong kiến trúc SIMS:
+// 1. PasswordHasher       -&gt; Chỉ băm &amp; kiểm tra mật khẩu (PBKDF2-SHA256)
+// 2. TokenService         -&gt; Chỉ sinh &amp; xác thực chữ ký JWT
+// 3. UserFactory          -&gt; Chỉ khởi tạo đối tượng User &amp; sinh mã SV
+// 4. UserRepository       -&gt; Chỉ đọc/ghi dữ liệu User
+// 5. AuthService          -&gt; Điều phối quy trình Login / Đổi mật khẩu</code></pre>
+
+      <h3 id="ch4-o">4.2. O – Open/Closed Principle (Đóng với sửa đổi, Mở với mở rộng)</h3>
+      <p><em>"Các thực thể phần mềm nên mở để mở rộng hành vi mới, nhưng đóng với việc sửa đổi mã nguồn đang chạy ổn định."</em></p>
+      <p>Thay vì viết chuỗi <code>if / else if</code> nối dài mỗi khi nhà trường thêm quy định đăng ký tín chỉ mới, ta định nghĩa trừu tượng <code>IEnrollmentRuleStrategy</code>. Khi có quy định mới (VD: <em>Không cho đăng ký nếu nợ học phí quá hạn</em>), lập trình viên chỉ cần tạo thêm 1 class mới cài đặt interface đó và đăng ký vào DI Container — mã nguồn cũ không cần chạm tới một dòng nào!</p>
+
+      <h3 id="ch4-l">4.3. L – Liskov Substitution Principle (Nguyên tắc Thay thế Liskov)</h3>
+      <p><em>"Mọi đối tượng của lớp con phải có thể thay thế được đối tượng của lớp cha mà không làm sai lệch tính đúng đắn của chương trình."</em></p>
+      <p><strong>Ví dụ vi phạm kinh điển:</strong> Lớp <code>Square</code> kế thừa <code>Rectangle</code> nhưng ghi đè <code>SetWidth</code> làm thay đổi luôn <code>Height</code>. Hoặc lớp con <code>ReadOnlyRepository</code> kế thừa <code>IRepository</code> nhưng ném <code>NotImplementedException</code> ở hàm <code>DeleteAsync()</code>. Cách sửa đúng là tách thành <code>IReadRepository&lt;T&gt;</code> và <code>IWriteRepository&lt;T&gt;</code>.</p>
+
+      <h3 id="ch4-i">4.4. I – Interface Segregation (ISP) &amp; D – Dependency Inversion (DIP)</h3>
+      <ul>
+        <li><strong>ISP (Phân tách Interface):</strong> Không ép một class phải cài đặt những phương thức mà nó không sử dụng. Thay vì tạo 1 <code>IAcademicService</code> khổng lồ chứa 40 phương thức, ta tách thành các interface nhỏ gọn: <code>ICourseService</code>, <code>IEnrollmentService</code>, <code>IAttendanceService</code>, <code>IExamScheduleService</code>, <code>ITuitionFeeService</code>.</li>
+        <li><strong>DIP (Đảo ngược sự phụ thuộc):</strong> Module cấp cao (Controllers, Services) không được phụ thuộc trực tiếp vào module cấp thấp (cài đặt cụ thể như <code>SqlUserRepository</code>). Cả hai phải cùng phụ thuộc vào <strong>Abstraction (Interface)</strong>.</li>
+      </ul>
+
+      <div class="lab-box">
+        <h4>📝 Bài tập thực hành Chương 4</h4>
+        <p><strong>Bài tập 4.1 (Refactoring):</strong> Hãy thiết kế thêm một luật kiểm tra mới mang tên <code>ScheduleConflictStrategy : IEnrollmentRuleStrategy</code> để chặn sinh viên đăng ký 2 lớp học phần trùng cả <code>DaysOfWeek</code> và <code>Shift</code> mà không sửa bất kỳ dòng code nào trong <code>EnrollmentValidator</code>.</p>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHƯƠNG 5 -->
+    <!-- ===================================================================== -->
+    <section class="chapter" id="ch5">
+      <span class="chapter-tag">Chương 5</span>
+      <h2>Nhóm Mẫu Thiết Kế Khởi Tạo (Creational Design Patterns)</h2>
+      <p>Nhóm Creational Patterns giải quyết bài toán <strong>khởi tạo đối tượng một cách linh hoạt, có kiểm soát</strong>, tách biệt logic sử dụng đối tượng khỏi chi tiết tạo ra nó bằng từ khóa <code>new</code>.</p>
+
+      <h3 id="ch5-1">5.1. Singleton Pattern (Đảm bảo duy nhất một thể hiện)</h3>
+      <p>Được sử dụng cho các tài nguyên dùng chung toàn hệ thống như: Configuration Manager, Logger, Connection Pool, hoặc In-Memory Data Store. Trong C#, cách viết Thread-Safe sạch nhất là dùng <code>Lazy&lt;T&gt;</code> hoặc để ASP.NET Core DI quản lý qua <code>builder.Services.AddSingleton&lt;&gt;()</code>:</p>
+<pre><code>public sealed class SystemAuditLogger
+{
+    private static readonly Lazy&lt;SystemAuditLogger&gt; _instance =
+        new(() =&gt; new SystemAuditLogger());
+
+    public static SystemAuditLogger Instance =&gt; _instance.Value;
+
+    private SystemAuditLogger() { } // Private constructor chặn new bên ngoài
+
+    public void Log(string actor, string action)
+        =&gt; Console.WriteLine($"[{DateTime.UtcNow:HH:mm:ss}] {actor}: {action}");
+}</code></pre>
+
+      <h3 id="ch5-2">5.2. Factory Method Pattern (Mẫu Nhà máy khởi tạo)</h3>
+      <p>Khi tạo người dùng trong SIMS, mỗi vai trò (<code>Admin</code>, <code>Instructor</code>, <code>Student</code>) yêu cầu các lớp thực thể khác nhau và quy tắc khởi tạo khác nhau (VD: Sinh viên phải được tự động sinh mã <code>STU26SE001</code> theo khóa và ngành). <code>UserFactory</code> đóng gói toàn bộ logic này vào một nơi duy nhất:</p>
+<pre><code>public interface IUserFactory
+{
+    User CreateUser(CreateUserDto dto, string passwordHash);
+    string GenerateStudentCode(string majorCode, int sequenceNumber);
+}
+
+public class UserFactory : IUserFactory
+{
+    public string GenerateStudentCode(string majorCode, int sequenceNumber)
+    {
+        var year = DateTime.UtcNow.ToString("yy");
+        var code = string.IsNullOrWhiteSpace(majorCode) ? "SE" : majorCode.ToUpperInvariant();
+        return $"STU{year}{code}{sequenceNumber:D3}";
+    }
+
+    public User CreateUser(CreateUserDto dto, string passwordHash) =&gt; dto.Role switch
+    {
+        UserRole.Admin      =&gt; new AdminUser(dto.Email, passwordHash, dto.FullName),
+        UserRole.Instructor =&gt; new InstructorUser(dto.Email, passwordHash, dto.FullName, dto.Department ?? "CNTT"),
+        UserRole.Student    =&gt; new StudentUser(dto.Email, passwordHash, dto.FullName, dto.StudentCode!, dto.Major ?? "SE"),
+        _                   =&gt; throw new ArgumentOutOfRangeException(nameof(dto.Role))
+    };
+}</code></pre>
+
+      <h3 id="ch5-3">5.3. Builder Pattern (Xây dựng đối tượng phức tạp theo từng bước)</h3>
+      <p>Khi một đối tượng có quá nhiều tham số tùy chọn (VD: <code>ExamSchedule</code> hoặc <code>ReportQuery</code> có 8–12 thuộc tính), constructor dài sẽ rất dễ truyền nhầm thứ tự. Builder Pattern cung cấp cú pháp Fluent API rõ ràng, dễ đọc:</p>
+<pre><code>var report = new AcademicReportBuilder()
+    .ForSemester("Fall 2026")
+    .FilterByMajor("SE")
+    .IncludeAttendanceWarnings()
+    .SortByGpaDescending()
+    .Build();</code></pre>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHƯƠNG 6 -->
+    <!-- ===================================================================== -->
+    <section class="chapter" id="ch6">
+      <span class="chapter-tag">Chương 6</span>
+      <h2>Nhóm Mẫu Thiết Kế Cấu Trúc &amp; Hành Vi (Structural &amp; Behavioral)</h2>
+
+      <h3 id="ch6-1">6.1. Repository Pattern – Tách biệt tầng dữ liệu</h3>
+      <p><strong>Repository Pattern</strong> đóng vai trò như một bộ sưu tập trong bộ nhớ (in-memory collection) đối với tầng nghiệp vụ. <code>EnrollmentService</code> chỉ gọi <code>_enrollmentRepo.GetByStudentIdAsync(id)</code> mà hoàn toàn không cần biết dữ liệu đang nằm trong <code>ConcurrentDictionary</code>, SQL Server (EF Core), PostgreSQL hay MongoDB.</p>
+
+      <h3 id="ch6-2">6.2. Strategy Pattern – Thay đổi thuật toán linh hoạt lúc chạy</h3>
+      <p>Strategy Pattern định nghĩa một họ các thuật toán, đóng gói từng thuật toán vào một lớp riêng và làm cho chúng có thể hoán đổi lẫn nhau. Đây là hiện thân tiêu biểu nhất của nguyên tắc <strong>Open/Closed (OCP)</strong>:</p>
+<pre><code>public interface IEnrollmentRuleStrategy
+{
+    Task&lt;(bool IsValid, string ErrorMessage)&gt; ValidateAsync(StudentUser student, Course course);
+}
+
+public class PrerequisiteStrategy : IEnrollmentRuleStrategy
+{
+    private readonly IEnrollmentRepository _enrollRepo;
+    public PrerequisiteStrategy(IEnrollmentRepository enrollRepo) =&gt; _enrollRepo = enrollRepo;
+
+    public async Task&lt;(bool IsValid, string ErrorMessage)&gt; ValidateAsync(StudentUser student, Course course)
+    {
+        if (course.PrerequisiteCodes == null || course.PrerequisiteCodes.Count == 0)
+            return (true, string.Empty);
+
+        var myEnrollments = await _enrollRepo.GetByStudentIdAsync(student.Id);
+        var passed = myEnrollments
+            .Where(e =&gt; e.Status == EnrollmentStatus.Completed &amp;&amp; e.LetterGrade != "Fail")
+            .Select(e =&gt; e.CourseCode)
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        var missing = course.PrerequisiteCodes.Where(p =&gt; !passed.Contains(p)).ToList();
+        if (missing.Count &gt; 0)
+            return (false, $"Bạn chưa hoàn thành môn tiên quyết: {string.Join(", ", missing)}.");
+
+        return (true, string.Empty);
+    }
+}</code></pre>
+
+      <h3 id="ch6-3">6.3. Decorator Pattern &amp; Observer Pattern</h3>
+      <ul>
+        <li><strong>Decorator Pattern:</strong> Bọc một Service hiện có để tự động thêm tính năng ghi log thời gian thực thi hoặc bộ nhớ đệm (Caching) mà không làm bẩn code nghiệp vụ lõi.</li>
+        <li><strong>Observer Pattern:</strong> Khi một sự kiện xảy ra (VD: Giảng viên chốt điểm hoặc Admin duyệt đơn xin chuyển lớp), các bộ lắng nghe tự động gửi thông báo (<code>Notification</code>) vào chuông thông báo của sinh viên.</li>
+      </ul>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHƯƠNG 7 -->
+    <!-- ===================================================================== -->
+    <section class="chapter" id="ch7">
+      <span class="chapter-tag">Chương 7</span>
+      <h2>Kiến Trúc Clean Architecture, ASP.NET Core Web API &amp; Bảo Mật</h2>
+
+      <h3 id="ch7-1">7.1. Quy tắc phụ thuộc (Dependency Rule) &amp; Vòng đời DI Container</h3>
+      <p>Trong <strong>Clean Architecture</strong>, mọi mũi tên phụ thuộc chỉ được phép hướng vào trong (về phía <strong>Domain Entities</strong>). Tầng Domain không bao giờ được <code>using Microsoft.AspNetCore.Mvc</code> hay phụ thuộc vào thư viện giao diện.</p>
+      <table>
+        <thead>
+          <tr><th>DI Lifetime</th><th>Vòng đời đối tượng</th><th>Khi nào sử dụng?</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>AddTransient</code></td><td>Tạo mới <strong>mỗi lần được yêu cầu</strong></td><td>Các lớp nhẹ, không lưu trạng thái (<code>IEnrollmentRuleStrategy</code>, Validators)</td></tr>
+          <tr><td><code>AddScoped</code></td><td>Tạo 1 lần cho <strong>mỗi HTTP Request</strong></td><td>Business Services (<code>IAuthService</code>, <code>IEnrollmentService</code>), EF Core <code>DbContext</code></td></tr>
+          <tr><td><code>AddSingleton</code></td><td>Tạo <strong>duy nhất 1 lần</strong> suốt vòng đời ứng dụng</td><td><code>IPasswordHasher</code>, <code>ITokenService</code>, In-Memory Repositories, Cache</td></tr>
+        </tbody>
+      </table>
+
+      <h3 id="ch7-2">7.2. Thiết kế RESTful API chuẩn &amp; Tại sao bắt buộc dùng DTO?</h3>
+      <p>Không bao giờ trả thẳng đối tượng Entity (<code>User</code>) ra JSON của API vì sẽ <strong>lộ trường <code>PasswordHash</code></strong> và gây lỗi bảo mật <strong>Over-Posting (Mass Assignment)</strong> khi kẻ tấn công gửi thêm <code>"role": "Admin"</code> vào request đăng ký. Luôn ánh xạ qua <code>UserDto</code>, <code>CreateUserDto</code> và bọc phản hồi đồng nhất bằng <code>ApiResponse&lt;T&gt;</code>.</p>
+
+      <h3 id="ch7-3">7.3. Bảo mật thực chiến: PBKDF2-SHA256, JWT &amp; RBAC</h3>
+      <ul>
+        <li><strong>Lưu mật khẩu an toàn:</strong> Tuyệt đối không lưu mật khẩu dạng chữ rõ (Plaintext) và không dùng MD5/SHA1 (dễ bị dò bằng Rainbow Table). Sử dụng <strong>PBKDF2 với HMAC-SHA256</strong>, tạo <strong>Salt ngẫu nhiên 16 byte</strong> cho từng người dùng với hàng chục nghìn vòng lặp và so sánh bằng <code>CryptographicOperations.FixedTimeEquals</code> để chống tấn công Timing Attack.</li>
+        <li><strong>JWT (JSON Web Token):</strong> Gồm 3 phần cách nhau bởi dấu chấm: <code>Header.Payload.Signature</code>. Chữ ký HMAC-SHA256 đảm bảo Payload (chứa <code>UserId</code>, <code>Email</code>, <code>Role</code>, <code>exp</code>) không thể bị sửa đổi ở phía trình duyệt.</li>
+        <li><strong>RBAC (Role-Based Access Control):</strong> Bộ lọc <code>[AuthorizeRole(UserRole.Admin)]</code> đọc Claim <code>Role</code> từ <code>HttpContext.User</code> sau khi Middleware xác thực JWT thành công, trả về <code>401 Unauthorized</code> nếu chưa đăng nhập và <code>403 Forbidden</code> nếu sai vai trò.</li>
+      </ul>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CHƯƠNG 8 -->
+    <!-- ===================================================================== -->
+    <section class="chapter" id="ch8">
+      <span class="chapter-tag">Chương 8</span>
+      <h2>Lập Trình Bất Đồng Bộ, Kiểm Thử Tự Động &amp; Đồ Án Tổng Hợp</h2>
+
+      <h3 id="ch8-1">8.1. Async / Await thực chiến trong .NET</h3>
+      <p>Trong máy chủ Web API, số lượng Thread trong ThreadPool là hữu hạn. Khi thực hiện tác vụ I/O (truy vấn DB, đọc/ghi tệp tài liệu, gọi HTTP), việc dùng <code>async/await</code> giúp giải phóng luồng để phục vụ hàng nghìn người dùng khác trong lúc chờ I/O hoàn tất.</p>
+      <div class="callout callout-warn">
+        <strong>Quy tắc vàng Async/Await:</strong> Luôn dùng <code>await</code> xuyên suốt từ Controller xuống Repository (<em>Async all the way</em>). Tránh gọi <code>.Result</code> hoặc <code>.Wait()</code> trên Task vì rất dễ gây <strong>Deadlock</strong> và cạn kiệt ThreadPool (Thread Starvation).
+      </div>
+
+      <h3 id="ch8-2">8.2. Kiểm thử tự động theo mô hình AAA (Arrange – Act – Assert)</h3>
+<pre><code>// Ví dụ minh họa kiểm thử Strategy Pattern chặn vượt sĩ số lớp học phần
+// 1. Arrange (Chuẩn bị dữ liệu)
+var course = new Course("APDP202", "Design Patterns", "Desc", credits: 4, maxCapacity: 2);
+// ... ghi danh đủ 2 sinh viên đầu tiên ...
+
+// 2. Act (Thực thi hành động cần kiểm chứng)
+var result = await enrollmentService.EnrollStudentAsync(new EnrollStudentDto
+{
+    StudentId = thirdStudent.Id,
+    CourseId = course.Id
+});
+
+// 3. Assert (Xác nhận kỳ vọng)
+Assert.IsFalse(result.Success);
+Assert.IsTrue(result.Message.Contains("full"));</code></pre>
+
+      <h3 id="ch8-3">8.3. Đồ án tổng hợp cuối môn (Capstone Project: SIMS University Portal)</h3>
+      <p>Để đạt điểm <strong>Distinction (8.0 – 10.0)</strong>, sinh viên cần xây dựng và bảo vệ thành công hệ thống Cổng thông tin Đại học SIMS đáp ứng đầy đủ các tiêu chí sau:</p>
+      <ul>
+        <li><strong>Chức năng đầy đủ 3 vai trò:</strong> Admin (Quản lý SV/User, Môn học + Tiên quyết, Lớp học phần, Học phí, Lịch thi, Duyệt đơn, Báo cáo CSV), Giảng viên (Lịch giảng dạy theo tuần, Điểm danh + Hủy phiên điểm danh + Cảnh báo cấm thi &gt;20%, Nhập điểm &amp; Chốt điểm, Đăng tài liệu thật), Sinh viên (Khung đào tạo, TKB tuần, Đăng ký tín chỉ, Bảng điểm GPA + Mô phỏng GPA, Lịch thi, Thanh toán học phí VietQR, Điểm rèn luyện, Nộp đơn trực tuyến).</li>
+        <li><strong>Kiến trúc &amp; Bảo mật:</strong> Clean Architecture rõ ràng, áp dụng chuẩn 5 nguyên tắc SOLID, tối thiểu 4 Design Patterns (Factory, Repository, Strategy, DI/Singleton), xác thực JWT + PBKDF2 + ProtectedRoute.</li>
+        <li><strong>Kiểm thử:</strong> Bộ kiểm thử tự động <code>dotnet run -- --run-tests</code> vượt qua 100% các test case nghiệp vụ.</li>
+      </ul>
+    </section>
+
+    <!-- APPENDIX -->
+    <section class="chapter" id="appendix">
+      <span class="chapter-tag">Phụ Lục</span>
+      <h2>Quy Ước Đặt Tên C# &amp; Tài Liệu Tham Khảo Chính Thống</h2>
+      <table>
+        <thead><tr><th>Thành phần</th><th>Quy ước (Convention)</th><th>Ví dụ chuẩn</th></tr></thead>
+        <tbody>
+          <tr><td>Class, Record, Struct, Method, Property</td><td><code>PascalCase</code></td><td><code>EnrollmentService</code>, <code>CalculateGpa()</code></td></tr>
+          <tr><td>Interface</td><td>Tiền tố <code>I</code> + <code>PascalCase</code></td><td><code>IUserRepository</code>, <code>IEnrollmentRuleStrategy</code></td></tr>
+          <tr><td>Private Field</td><td>Tiền tố <code>_</code> + <code>camelCase</code></td><td><code>_userRepository</code>, <code>_tokenService</code></td></tr>
+          <tr><td>Tham số &amp; Biến cục bộ</td><td><code>camelCase</code></td><td><code>studentId</code>, <code>totalScore</code></td></tr>
+          <tr><td>Phương thức bất đồng bộ</td><td>Hậu tố <code>Async</code></td><td><code>GetAllUsersAsync()</code>, <code>LoginAsync()</code></td></tr>
+        </tbody>
+      </table>
+
+      <h3>Tài liệu tham khảo chuẩn quốc tế</h3>
+      <ol>
+        <li>Robert C. Martin (2008), <em>Clean Code: A Handbook of Agile Software Craftsmanship</em>, Prentice Hall.</li>
+        <li>Robert C. Martin (2017), <em>Clean Architecture: A Craftsman's Guide to Software Structure and Design</em>, Prentice Hall.</li>
+        <li>Erich Gamma et al. (1994), <em>Design Patterns: Elements of Reusable Object-Oriented Software (GoF)</em>, Addison-Wesley.</li>
+        <li>Joseph Albahari (2024), <em>C# 12 in a Nutshell: The Definitive Reference</em>, O'Reilly Media.</li>
+        <li>Andrew Lock (2023), <em>ASP.NET Core in Action, 3rd Edition</em>, Manning Publications.</li>
+      </ol>
+      <p style="margin-top:28px; text-align:center; color:#64748b; font-size:13px; border-top:1px solid #e2e8f0; padding-top:16px;">
+        © 2026 BTEC SIMS University Portal — Giáo trình lưu hành nội bộ phục vụ học tập &amp; nghiên cứu.
+      </p>
+    </section>
+
+  </article>
+</main>
+
+<script>
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    const el = document.getElementById('readProgress');
+    if (el) el.style.width = Math.min(100, Math.max(0, pct)) + '%';
+  });
+</script>
+</body>
+</html>

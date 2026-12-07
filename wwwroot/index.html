@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIMS - Hệ Thống Quản Lý Thông Tin Sinh Viên</title>
+  
+  <!-- CSS Stylesheet -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css?v=2026g">
+  
+
+</head>
+<body>
+
+  <!-- Toast notification container -->
+  <div id="toastContainer"></div>
+
+  <!-- =========================================================================
+       1. LOGIN PAGE VIEW (Hiển thị mặc định nếu chưa đăng nhập)
+       ========================================================================= -->
+  <div id="loginView" class="login-wrapper">
+    <!-- Left Hero Branding Panel -->
+    <div class="login-hero">
+      <div class="hero-brand">
+        <div class="hero-crest">🎓</div>
+        <div class="hero-brand-text">
+          <h3>BTEC SIMS UNIVERSITY</h3>
+          <span>Academic &amp; Student Portal 2026</span>
+        </div>
+      </div>
+
+      <div class="hero-center">
+        <div class="hero-pill">
+          <span class="pulse-dot"></span>
+          Học kỳ Fall 2026 • Cổng Thông Tin Đào Tạo Trực Tuyến
+        </div>
+        <h1>Cổng Thông Tin Đại Học Thông Minh &amp; Toàn Diện</h1>
+        <p>
+          Nền tảng quản trị đào tạo tích hợp cho Phòng Đào tạo, Giảng viên và Sinh viên.
+          Tra cứu thời khóa biểu, lịch thi, bảng điểm GPA, học phí trực tuyến và thư viện học liệu chỉ trong một chạm.
+        </p>
+
+        <div class="hero-features">
+          <div class="hero-feature-item">
+            <strong>📅 Lịch học &amp; Lịch thi</strong>
+            <span>Đồng bộ thời khóa biểu &amp; xét điều kiện dự thi tự động</span>
+          </div>
+          <div class="hero-feature-item">
+            <strong>💳 Học phí &amp; VietQR</strong>
+            <span>Tra cứu công nợ &amp; thanh toán trực tuyến tức thì</span>
+          </div>
+          <div class="hero-feature-item">
+            <strong>📚 Thư viện Học liệu</strong>
+            <span>Đề cương môn học, Slide bài giảng &amp; bài tập Lab</span>
+          </div>
+          <div class="hero-feature-item">
+            <strong>🏅 Điểm GPA &amp; Rèn luyện</strong>
+            <span>Theo dõi tiến độ tín chỉ, GPA hệ 4 &amp; điểm rèn luyện</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-footer">
+        <span>© 2026 BTEC SIMS Portal • Clean Architecture &amp; SOLID</span>
+        <span>Hotline Đào tạo: 1900 6688</span>
+      </div>
+    </div>
+
+    <!-- Right Login Form Panel -->
+    <div class="login-form-pane">
+      <div class="login-card">
+        <div class="login-header">
+          <h2>Đăng Nhập Hệ Thống</h2>
+          <p>Sử dụng Email trường cấp hoặc Mã số sinh viên để tiếp tục</p>
+        </div>
+
+        <div class="login-body">
+          <!-- Quick login buttons for rapid testing -->
+          <div class="quick-login-section">
+            <div class="quick-login-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              Đăng nhập nhanh (1-Click Demo):
+            </div>
+            <div class="quick-btn-group">
+              <button type="button" class="btn-quick" onclick="quickFill('admin@gmail.com', '123456')">
+                <span style="font-size:1.15rem;">👔</span>
+                <span>Admin</span>
+              </button>
+              <button type="button" class="btn-quick" onclick="quickFill('instructor@gmail.com', '123456')">
+                <span style="font-size:1.15rem;">👨‍🏫</span>
+                <span>Giảng viên</span>
+              </button>
+              <button type="button" class="btn-quick" onclick="quickFill('student@gmail.com', '123456')">
+                <span style="font-size:1.15rem;">🎓</span>
+                <span>Sinh viên</span>
+              </button>
+            </div>
+          </div>
+
+          <form id="loginForm" onsubmit="handleLogin(event)">
+            <div class="form-group">
+              <label for="loginEmail">Email trường cấp hoặc Mã sinh viên *</label>
+              <input type="text" id="loginEmail" class="form-control" placeholder="admin@gmail.com hoặc STU2026001" value="admin@gmail.com" required autocomplete="username">
+            </div>
+
+            <div class="form-group">
+              <label for="loginPassword">Mật khẩu *</label>
+              <div style="position: relative;">
+                <input type="password" id="loginPassword" class="form-control" placeholder="••••••" value="123456" required autocomplete="current-password" style="padding-right: 40px;">
+                <button type="button" onclick="togglePasswordVisibility('loginPassword')" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color:var(--text-muted);" title="Hiện/ẩn mật khẩu">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; font-size: 0.8rem; color: var(--text-muted);">
+              <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                <input type="checkbox" id="rememberMe" checked> Ghi nhớ phiên
+              </label>
+              <span style="color: var(--primary); font-weight: 600;">JWT + PBKDF2 SHA-256</span>
+            </div>
+
+            <button type="submit" id="loginSubmitBtn" class="btn btn-primary" style="width: 100%; padding: 0.8rem; font-size: 0.92rem;">
+              <span>Đăng Nhập Vào Cổng Thông Tin</span>
+            </button>
+          </form>
+
+          <div style="margin-top: 1.35rem; text-align: center; font-size: 0.74rem; color: var(--text-light); border-top: 1px solid var(--border-subtle); padding-top: 0.9rem;">
+            Hỗ trợ đăng nhập bằng Email hoặc Mã SV (VD: <strong>STU2026001</strong>)
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =========================================================================
+       2. APP SHELL VIEW (Giao diện Sidebar & Nội dung bên trong khi đã đăng nhập)
+       ========================================================================= -->
+  <div id="appView" class="app-container hidden">
+    <!-- SIDEBAR BÊN TRÁI -->
+    <aside class="sidebar" id="mainSidebar">
+      <!-- Logo & Tên hệ thống -->
+      <div class="sidebar-header">
+        <div class="sidebar-logo">🎓</div>
+        <div class="sidebar-brand">
+          <h2>SIMS Portal</h2>
+          <span id="sidebarRoleTitle">Quản trị Đại học</span>
+        </div>
+      </div>
+
+      <!-- Danh mục điều hướng động theo vai trò (Role-based Navigation) -->
+      <nav class="sidebar-nav" id="sidebarNav">
+        <!-- Nav items will be dynamically generated by renderSidebarNav() based on user role -->
+      </nav>
+
+      <!-- User footer trên Sidebar -->
+      <div class="sidebar-footer">
+        <div class="user-mini-card">
+          <div class="avatar-circle" id="sidebarAvatar">A</div>
+          <div class="user-mini-info">
+            <span class="user-mini-name" id="sidebarUserName">Admin</span>
+            <span class="user-mini-role" id="sidebarUserRole">Quản trị viên</span>
+          </div>
+        </div>
+        <button class="btn-sidebar-logout" onclick="logout()" title="Đăng xuất khỏi hệ thống">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- KHU VỰC NỘI DUNG CHÍNH (MAIN WRAPPER) -->
+    <main class="main-wrapper">
+      <!-- Header trên cùng -->
+      <header class="top-header">
+        <div class="header-left">
+          <button class="icon-btn mobile-toggle" onclick="toggleMobileSidebar()" title="Mở danh mục">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <button class="icon-btn desktop-collapse-btn" onclick="toggleDesktopSidebar()" title="Thu gọn / Mở rộng thanh bên">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+          </button>
+          <div class="page-title-box">
+            <h1 id="pageHeading">Bảng điều khiển</h1>
+            <div class="breadcrumb" id="pageBreadcrumb">SIMS &gt; Tổng quan hệ thống</div>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <!-- Global Quick Search (Ctrl+K) -->
+          <div class="global-search-wrapper">
+            <svg class="global-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="globalQuickSearch" class="global-search-input" placeholder="Tìm nhanh chức năng... (Ctrl+K)" oninput="handleGlobalSearch(this.value)" onfocus="handleGlobalSearch(this.value)" autocomplete="off">
+            <div id="globalSearchDropdown" class="search-results-dropdown hidden"></div>
+          </div>
+
+          <div class="term-pill" title="Học kỳ hiện tại">
+            <span>📅</span>
+            <span>Fall 2026</span>
+          </div>
+
+          <!-- Dark Mode Toggle -->
+          <button class="icon-btn" id="themeToggleBtn" onclick="toggleDarkMode()" title="Chuyển chế độ Sáng / Tối">
+            <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </button>
+
+          <!-- Live Notifications Bell -->
+          <div class="notif-wrapper">
+            <button class="notif-btn" onclick="toggleNotifDropdown()" title="Thông báo hệ thống">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="notif-count-badge hidden" id="notifBadge">0</span>
+            </button>
+            <div class="notif-dropdown hidden" id="notifDropdown">
+              <div class="notif-header">
+                <span>Thông Báo Hệ Thống</span>
+                <small style="color: var(--primary); cursor: pointer;" onclick="loadNotifications()">Làm mới</small>
+              </div>
+              <div class="notif-list" id="notifList">
+                <div style="padding: 1rem; text-align: center; color: var(--text-muted); font-size: 0.8rem;">Đang tải thông báo...</div>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-outline btn-sm" onclick="logout()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            <span>Đăng xuất</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Vùng hiển thị nội dung từng trang -->
+      <div class="content-body" id="mainContentArea">
+        
+        <!-- PAGE CONTAINERS (RENDERED BY JS ROUTER) -->
+        <!-- 1. Dashboard Container -->
+        <div id="pageDashboard" class="page-container hidden"></div>
+
+        <!-- 2. Admin: Students & Users Management Container -->
+        <div id="pageUsers" class="page-container hidden"></div>
+
+        <!-- 3. Admin: Majors & Courses Management Container -->
+        <div id="pageCourses" class="page-container hidden"></div>
+
+        <!-- 4. Admin: Class Sections & Allocation Container -->
+        <div id="pageSections" class="page-container hidden"></div>
+
+        <!-- 5. Admin: Enrollment Management Container -->
+        <div id="pageEnrollments" class="page-container hidden"></div>
+
+        <!-- 6. Admin: Student Requests Approval Container -->
+        <div id="pageRequests" class="page-container hidden"></div>
+
+        <!-- 7. Admin: Reports & Analytics Container -->
+        <div id="pageReports" class="page-container hidden"></div>
+
+        <!-- 8. Admin: Roles Management Container -->
+        <div id="pageRoles" class="page-container hidden"></div>
+
+        <!-- 9. Instructor: Teaching Schedule Container -->
+        <div id="pageTeaching" class="page-container hidden"></div>
+
+        <!-- 10. Instructor: Attendance Management Container -->
+        <div id="pageAttendance" class="page-container hidden"></div>
+
+        <!-- 11. Instructor: Gradebook Management Container -->
+        <div id="pageGradebook" class="page-container hidden"></div>
+
+        <!-- 12. Student: Academic Progress & Curriculum Container -->
+        <div id="pageProgress" class="page-container hidden"></div>
+
+        <!-- 13. Student: Timetable & Attendance History Container -->
+        <div id="pageTimetable" class="page-container hidden"></div>
+
+        <!-- 14. Student: Course Registration Container -->
+        <div id="pageRegistration" class="page-container hidden"></div>
+
+        <!-- 15. Student: My Grades & GPA Container -->
+        <div id="pageGrades" class="page-container hidden"></div>
+
+        <!-- 16. Student: Online Requests Container -->
+        <div id="pageStudentRequests" class="page-container hidden"></div>
+
+        <!-- 17. Common: Announcements Bulletin Board Container -->
+        <div id="pageAnnouncements" class="page-container hidden"></div>
+
+        <!-- 18. Common: User Profile & Security Container -->
+        <div id="pageProfile" class="page-container hidden"></div>
+
+        <!-- 19. University Portal: Exam Schedule Container -->
+        <div id="pageExams" class="page-container hidden"></div>
+
+        <!-- 20. University Portal: Tuition & Financial Container -->
+        <div id="pageTuition" class="page-container hidden"></div>
+
+        <!-- 21. University Portal: Course Materials & Syllabus Library -->
+        <div id="pageMaterials" class="page-container hidden"></div>
+
+        <!-- 22. University Portal: Conduct Score (Điểm Rèn Luyện) -->
+        <div id="pageConduct" class="page-container hidden"></div>
+
+        <!-- 23. University Portal: Interactive GPA & Graduation Simulator -->
+        <div id="pageGpaSimulator" class="page-container hidden"></div>
+
+      </div>
+    </main>
+
+    <!-- FLOATING AI CAMPUS ASSISTANT WIDGET -->
+    <button class="ai-fab" id="aiAssistantFab" onclick="toggleAiAssistant()" title="Trợ lý Học vụ AI Thông minh">
+      🤖
+      <span class="ai-fab-badge">AI</span>
+    </button>
+
+    <div class="ai-chat-panel hidden" id="aiChatPanel">
+      <div class="ai-chat-header">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div style="width:36px; height:36px; border-radius:10px; background:rgba(255,255,255,0.16); display:flex; align-items:center; justify-content:center; font-size:1.25rem;">🤖</div>
+          <div>
+            <div style="font-weight:800; font-size:0.92rem;">SIMS AI Campus Assistant</div>
+            <div style="font-size:0.7rem; color:#93c5fd;">Tra cứu trực tiếp dữ liệu học vụ của bạn</div>
+          </div>
+        </div>
+        <button class="btn-glass" style="padding:4px 9px; font-size:0.8rem;" onclick="toggleAiAssistant()">✕</button>
+      </div>
+
+      <div class="ai-chat-messages" id="aiChatMessages"></div>
+      <div class="ai-chips" id="aiChatChips"></div>
+
+      <form class="ai-chat-input-bar" onsubmit="handleAiChatSubmit(event)">
+        <input type="text" id="aiChatInput" class="form-control" placeholder="Hỏi lịch học, GPA, lịch thi, học phí..." autocomplete="off" style="padding:0.5rem 0.75rem; font-size:0.83rem;">
+        <button type="submit" class="btn btn-primary btn-sm" style="padding:0 0.9rem;">Gửi</button>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- =========================================================================
+       3. MODALS
+       ========================================================================= -->
+  <!-- A. Modal Tạo Người Dùng / Sinh Viên -->
+  <div id="createUserModal" class="modal-overlay hidden">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 style="font-size: 1.1rem; font-weight: 700;">Tạo Người Dùng / Sinh Viên Mới (Factory Pattern)</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('createUserModal')">✕</button>
+      </div>
+      <form id="createUserForm" onsubmit="handleCreateUser(event)">
+        <div class="modal-body">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label for="cuEmail">Email đăng nhập *</label>
+              <input type="email" id="cuEmail" class="form-control" placeholder="user@gmail.com" required>
+            </div>
+            <div class="form-group">
+              <label for="cuPassword">Mật khẩu khởi tạo *</label>
+              <input type="password" id="cuPassword" class="form-control" value="123456" required>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label for="cuFullName">Họ và tên *</label>
+              <input type="text" id="cuFullName" class="form-control" placeholder="Nguyễn Văn A" required>
+            </div>
+            <div class="form-group">
+              <label for="cuRole">Vai trò (Role) *</label>
+              <select id="cuRole" class="form-control" onchange="toggleModalUserRoleFields()">
+                <option value="Student">Sinh viên (Student)</option>
+                <option value="Instructor">Giảng viên (Instructor)</option>
+                <option value="Admin">Quản trị viên (Admin)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="cuStudentFields" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label for="cuStudentCode">Mã SV (để trống sẽ tự động sinh theo quy tắc ngành/khóa)</label>
+              <input type="text" id="cuStudentCode" class="form-control" placeholder="Tự động: STU26SE001...">
+            </div>
+            <div class="form-group">
+              <label for="cuMajor">Chuyên ngành</label>
+              <select id="cuMajor" class="form-control">
+                <option value="Software Engineering">Software Engineering (SE)</option>
+                <option value="Graphic Design">Graphic Design (GD)</option>
+                <option value="Business Management">Business Management (BM)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="cuAdminClass">Lớp hành chính</label>
+              <input type="text" id="cuAdminClass" class="form-control" value="SE1801">
+            </div>
+            <div class="form-group">
+              <label for="cuPhone">Số điện thoại</label>
+              <input type="text" id="cuPhone" class="form-control" placeholder="0901234567">
+            </div>
+          </div>
+
+          <div id="cuInstructorFields" style="display: none; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label for="cuFaculty">Khoa / Viện đào tạo</label>
+              <input type="text" id="cuFaculty" class="form-control" value="Faculty of Computer Science">
+            </div>
+            <div class="form-group">
+              <label for="cuDegree">Học vị / Học hàm</label>
+              <input type="text" id="cuDegree" class="form-control" value="Master of Science">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('createUserModal')">Hủy bỏ</button>
+          <button type="submit" class="btn btn-primary">Khởi Tạo Tài Khoản</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- B. Modal Import Sinh Viên Từ CSV -->
+  <div id="importCsvModal" class="modal-overlay hidden">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 style="font-size: 1.1rem; font-weight: 700;">Nhập Hàng Loạt Sinh Viên Từ CSV (Đầu Khóa Nhập Học)</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('importCsvModal')">✕</button>
+      </div>
+      <form id="importCsvForm" onsubmit="handleImportCsv(event)">
+        <div class="modal-body">
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+            Hệ thống sẽ tự động tạo tài khoản, mã hóa mật khẩu mặc định (123456) và tự động sinh <strong>Mã sinh viên</strong> theo quy tắc khóa/ngành.
+          </p>
+          <div class="form-group">
+            <label>Dữ liệu CSV (Định dạng: Họ tên, Email, Chuyên ngành, Lớp hành chính, Số điện thoại)</label>
+            <textarea id="importCsvText" class="form-control" rows="8" placeholder="Le Van B, levanb@gmail.com, Software Engineering, SE1801, 0912345678&#10;Tran Thi C, tranthic@gmail.com, Graphic Design, GD1801, 0923456789&#10;Pham Van D, phamvand@gmail.com, Business Management, BM1801, 0934567890" required></textarea>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="fillSampleCsv()">Chèn dữ liệu mẫu</button>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('importCsvModal')">Hủy bỏ</button>
+          <button type="submit" class="btn btn-primary">Bắt Đầu Nhập Dữ Liệu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- C. Modal Mở Lớp Học Phần Mới (Class Section) -->
+  <div id="createSectionModal" class="modal-overlay hidden">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 style="font-size: 1.1rem; font-weight: 700;">Mở Lớp Học Phần Mới (Section Allocation)</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('createSectionModal')">✕</button>
+      </div>
+      <form id="createSectionForm" onsubmit="handleCreateSection(event)">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="secCourseSelect">Chọn Môn học *</label>
+            <select id="secCourseSelect" class="form-control" required></select>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label for="secCode">Mã lớp học phần *</label>
+              <input type="text" id="secCode" class="form-control" placeholder="vd: SE1801_APDP" required>
+            </div>
+            <div class="form-group">
+              <label for="secSemester">Học kỳ *</label>
+              <input type="text" id="secSemester" class="form-control" value="Fall 2026" required>
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label for="secInstructorSelect">Giảng viên giảng dạy</label>
+              <select id="secInstructorSelect" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label for="secCapacity">Sĩ số tối đa *</label>
+              <input type="number" id="secCapacity" class="form-control" value="35" min="5" max="100" required>
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label for="secRoom">Phòng học *</label>
+              <input type="text" id="secRoom" class="form-control" value="P.302" required>
+            </div>
+            <div class="form-group">
+              <label for="secShift">Ca học *</label>
+              <select id="secShift" class="form-control">
+                <option value="Ca 1 (07:30 - 09:30)">Ca 1 (07:30 - 09:30)</option>
+                <option value="Ca 2 (09:45 - 11:45)">Ca 2 (09:45 - 11:45)</option>
+                <option value="Ca 3 (13:30 - 15:30)">Ca 3 (13:30 - 15:30)</option>
+                <option value="Ca 4 (15:45 - 17:45)">Ca 4 (15:45 - 17:45)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="secDays">Ngày trong tuần *</label>
+              <select id="secDays" class="form-control">
+                <option value="Thứ 2, Thứ 5">Thứ 2, Thứ 5</option>
+                <option value="Thứ 3, Thứ 6">Thứ 3, Thứ 6</option>
+                <option value="Thứ 4, Thứ 7">Thứ 4, Thứ 7</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('createSectionModal')">Hủy bỏ</button>
+          <button type="submit" class="btn btn-primary">Xác Nhận Mở Lớp</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- D. Modal Tạo Phiên Điểm Danh (Attendance Session) -->
+  <div id="attendanceSessionModal" class="modal-overlay hidden">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 style="font-size: 1.1rem; font-weight: 700;">Tạo Phiên Điểm Danh Buổi Học</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('attendanceSessionModal')">✕</button>
+      </div>
+      <form id="attendanceSessionForm" onsubmit="handleCreateAttendanceSession(event)">
+        <div class="modal-body">
+          <input type="hidden" id="attSectionId">
+          <div class="form-group">
+            <label>Lớp học phần</label>
+            <input type="text" id="attSectionDisplay" class="form-control" readonly style="background:var(--bg-subtle);">
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label for="attLessonNum">Buổi học số *</label>
+              <input type="number" id="attLessonNum" class="form-control" value="1" min="1" max="30" required>
+            </div>
+            <div class="form-group">
+              <label for="attDate">Ngày học *</label>
+              <input type="date" id="attDate" class="form-control" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="attTopic">Chủ đề / Nội dung bài học</label>
+            <input type="text" id="attTopic" class="form-control" placeholder="vd: Strategy Pattern & Clean Architecture" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('attendanceSessionModal')">Hủy bỏ</button>
+          <button type="submit" class="btn btn-primary">Khởi Tạo Phiên Điểm Danh</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- E. Modal Nhập Điểm Thành Phần (Grade Entry) -->
+  <div id="gradeEntryModal" class="modal-overlay hidden">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 style="font-size: 1.1rem; font-weight: 700;">Nhập Điểm Thành Phần Cho Sinh Viên</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('gradeEntryModal')">✕</button>
+      </div>
+      <form id="gradeEntryForm" onsubmit="handleSaveGrade(event)">
+        <div class="modal-body">
+          <input type="hidden" id="geEnrollmentId">
+          <div class="form-group">
+            <label>Sinh viên</label>
+            <input type="text" id="geStudentDisplay" class="form-control" readonly style="background:var(--bg-subtle);">
+          </div>
+          <div class="form-group">
+            <label>Môn học / Lớp</label>
+            <input type="text" id="geCourseDisplay" class="form-control" readonly style="background:var(--bg-subtle);">
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label for="geAtt">Chuyên cần (10%)</label>
+              <input type="number" id="geAtt" class="form-control" step="0.1" min="0" max="10" placeholder="0-10" required>
+            </div>
+            <div class="form-group">
+              <label for="geAssign">Lab/Assign (40%)</label>
+              <input type="number" id="geAssign" class="form-control" step="0.1" min="0" max="10" placeholder="0-10" required>
+            </div>
+            <div class="form-group">
+              <label for="geExam">Thi cuối kỳ (50%)</label>
+              <input type="number" id="geExam" class="form-control" step="0.1" min="0" max="10" placeholder="0-10" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="geRemarks">Ghi chú kết quả</label>
+            <input type="text" id="geRemarks" class="form-control" placeholder="Ghi chú đánh giá...">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('gradeEntryModal')">Hủy bỏ</button>
+          <button type="submit" class="btn btn-primary">Lưu Điểm Số</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- F. Modal Sinh Viên Tạo Đơn Trực Tuyến (Online Request) -->
+  <div id="studentRequestModal" class="modal-overlay hidden">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 style="font-size: 1.1rem; font-weight: 700;">Tạo Đơn Dịch Vụ Sinh Viên Trực Tuyến</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('studentRequestModal')">✕</button>
+      </div>
+      <form id="studentRequestForm" onsubmit="handleSubmitStudentRequest(event)">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="srType">Loại đơn yêu cầu *</label>
+            <select id="srType" class="form-control" required>
+              <option value="SectionChange">Đơn xin chuyển lớp học phần</option>
+              <option value="Suspension">Đơn xin tạm hoãn / bảo lưu kỳ học</option>
+              <option value="GradeAppeal">Đơn xin phúc khảo điểm thi</option>
+              <option value="StudentVerification">Đơn xin cấp giấy xác nhận sinh viên</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="srTitle">Tiêu đề đơn *</label>
+            <input type="text" id="srTitle" class="form-control" placeholder="vd: Xin chuyển lớp học phần APDP202 sang ca chiều" required>
+          </div>
+          <div class="form-group">
+            <label for="srReason">Lý do trình bày chi tiết *</label>
+            <textarea id="srReason" class="form-control" rows="3" placeholder="Trình bày lý do xin duyệt đơn..." required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="srDetails">Thông tin bổ sung / Đính kèm mong muốn</label>
+            <input type="text" id="srDetails" class="form-control" placeholder="vd: Mã lớp mong muốn chuyển: SE1802_APDP...">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('studentRequestModal')">Hủy bỏ</button>
+          <button type="submit" class="btn btn-primary">Gửi Đơn Lên Phòng Đào Tạo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- G. Modal Duyệt Đơn Từ (Admin Review Request) -->
+  <div id="reviewRequestModal" class="modal-overlay hidden">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 style="font-size: 1.1rem; font-weight: 700;">Xử Lý Duyệt Đơn Trực Tuyến</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('reviewRequestModal')">✕</button>
+      </div>
+      <form id="reviewRequestForm" onsubmit="handleReviewRequestSubmit(event)">
+        <div class="modal-body">
+          <input type="hidden" id="rrId">
+          <div class="form-group">
+            <label>Sinh viên gửi đơn</label>
+            <input type="text" id="rrStudentDisplay" class="form-control" readonly style="background:var(--bg-subtle);">
+          </div>
+          <div class="form-group">
+            <label>Nội dung đơn</label>
+            <div id="rrContentDisplay" style="background:var(--bg-subtle); border:1px solid var(--border-color); padding:0.75rem; border-radius:6px; font-size:0.85rem;"></div>
+          </div>
+          <div class="form-group">
+            <label for="rrStatus">Quyết định phê duyệt *</label>
+            <select id="rrStatus" class="form-control" required>
+              <option value="Approved">Chấp thuận (Duyệt đơn)</option>
+              <option value="Rejected">Từ chối đơn</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="rrFeedback">Ý kiến phản hồi / Lý do cho sinh viên *</label>
+            <textarea id="rrFeedback" class="form-control" rows="3" placeholder="Nhập lý do phê duyệt hoặc lý do từ chối..." required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('reviewRequestModal')">Hủy bỏ</button>
+          <button type="submit" class="btn btn-primary">Lưu Quyết Định</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- H. Modal Đổi Mật Khẩu -->
+  <div id="changePasswordModal" class="modal-overlay hidden">
+    <div class="modal-container" style="max-width: 440px;">
+      <div class="modal-header">
+        <h3 style="font-size: 1.1rem; font-weight: 700;">Đổi Mật Khẩu Tài Khoản</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('changePasswordModal')">✕</button>
+      </div>
+      <form id="changePasswordForm" onsubmit="handleChangePassword(event)">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="cpCurrent">Mật khẩu hiện tại *</label>
+            <input type="password" id="cpCurrent" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="cpNew">Mật khẩu mới (ít nhất 6 ký tự) *</label>
+            <input type="password" id="cpNew" class="form-control" minlength="6" required>
+          </div>
+          <div class="form-group">
+            <label for="cpConfirm">Xác nhận mật khẩu mới *</label>
+            <input type="password" id="cpConfirm" class="form-control" minlength="6" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('changePasswordModal')">Hủy bỏ</button>
+          <button type="submit" class="btn btn-primary">Xác Nhận Đổi Mật Khẩu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- I. Modal Thêm Môn Học Mới -->
+  <div id="createCourseModal" class="modal-overlay hidden">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 style="font-size: 1.1rem; font-weight: 700;">Tạo Môn Học Mới (Course Management)</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('createCourseModal')">✕</button>
+      </div>
+      <form id="createCourseForm" onsubmit="handleCreateCourse(event)">
+        <div class="modal-body">
+          <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 1rem;">
+            <div class="form-group">
+              <label for="ccCode">Mã môn học *</label>
+              <input type="text" id="ccCode" class="form-control" placeholder="vd: CS202, PROG101" required>
+            </div>
+            <div class="form-group">
+              <label for="ccTitle">Tên môn học *</label>
+              <input type="text" id="ccTitle" class="form-control" placeholder="vd: Enterprise Design Patterns" required>
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label for="ccCredits">Số tín chỉ *</label>
+              <input type="number" id="ccCredits" class="form-control" value="3" min="1" max="10" required>
+            </div>
+            <div class="form-group">
+              <label for="ccSemester">Học kỳ khuyến nghị</label>
+              <input type="number" id="ccSemester" class="form-control" value="1" min="1" max="8" required>
+            </div>
+            <div class="form-group">
+              <label for="ccMajor">Ngành đào tạo</label>
+              <select id="ccMajor" class="form-control">
+                <option value="SE">Software Engineering (SE)</option>
+                <option value="GD">Graphic Design (GD)</option>
+                <option value="BM">Business Management (BM)</option>
+                <option value="ALL">Dùng chung (ALL)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="ccPrereq">Môn học tiên quyết (Prerequisites - Nhập các mã môn cách nhau bởi dấu phẩy)</label>
+            <input type="text" id="ccPrereq" class="form-control" placeholder="vd: PROG101, DB101 (Quy định phải qua môn này trước)">
+          </div>
+          <div class="form-group">
+            <label for="ccDesc">Mô tả tóm tắt môn học</label>
+            <input type="text" id="ccDesc" class="form-control" placeholder="Nội dung môn học...">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('createCourseModal')">Hủy bỏ</button>
+          <button type="submit" class="btn btn-primary">Tạo Môn Học</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+
+  <!-- J. Modal Tạo Lịch Thi (Admin) -->
+  <div id="createExamModal" class="modal-overlay hidden">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 style="font-size: 1.1rem; font-weight: 700;">Tạo Lịch Thi Kết Thúc Học Phần</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('createExamModal')">✕</button>
+      </div>
+      <form id="createExamForm" onsubmit="handleCreateExam(event)">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="exCourseId">Môn học *</label>
+            <select id="exCourseId" class="form-control" required></select>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label for="exDate">Ngày thi *</label>
+              <input type="date" id="exDate" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="exTime">Khung giờ thi *</label>
+              <input type="text" id="exTime" class="form-control" value="08:00 - 09:30" required>
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label for="exRoom">Phòng thi *</label>
+              <input type="text" id="exRoom" class="form-control" placeholder="VD: Lab 402 - Tòa B" required>
+            </div>
+            <div class="form-group">
+              <label for="exFormat">Hình thức thi</label>
+              <select id="exFormat" class="form-control">
+                <option value="Thực hành Lab trên máy">Thực hành Lab trên máy</option>
+                <option value="Trắc nghiệm máy tính (EOS)">Trắc nghiệm máy tính (EOS)</option>
+                <option value="Bảo vệ đồ án &amp; Vấn đáp">Bảo vệ đồ án &amp; Vấn đáp</option>
+                <option value="Tự luận viết giấy">Tự luận viết giấy</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="exNote">Ghi chú phòng thi / Quy định</label>
+            <input type="text" id="exNote" class="form-control" placeholder="VD: Có mặt trước 15 phút, mang thẻ sinh viên...">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('createExamModal')">Hủy bỏ</button>
+          <button type="submit" class="btn btn-primary">Lưu Lịch Thi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- K. Modal Tạo Khoản Thu Học Phí (Admin) -->
+  <div id="createTuitionModal" class="modal-overlay hidden">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 style="font-size: 1.1rem; font-weight: 700;">Phát Hành Khoản Thu Học Phí</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('createTuitionModal')">✕</button>
+      </div>
+      <form id="createTuitionForm" onsubmit="handleCreateTuition(event)">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="tfStudentId">Đối tượng áp dụng</label>
+            <select id="tfStudentId" class="form-control">
+              <option value="">-- Áp dụng cho TẤT CẢ sinh viên --</option>
+            </select>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label for="tfSemester">Học kỳ *</label>
+              <input type="text" id="tfSemester" class="form-control" value="Fall 2026" required>
+            </div>
+            <div class="form-group">
+              <label for="tfDueDate">Hạn nộp *</label>
+              <input type="date" id="tfDueDate" class="form-control" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="tfTitle">Tên khoản thu *</label>
+            <input type="text" id="tfTitle" class="form-control" placeholder="VD: Học phí chuyên ngành kỳ Fall 2026" required>
+          </div>
+          <div class="form-group">
+            <label for="tfAmount">Số tiền (VNĐ) *</label>
+            <input type="number" id="tfAmount" class="form-control" value="15000000" min="1000" step="1000" required>
+          </div>
+          <div class="form-group">
+            <label for="tfDesc">Diễn giải chi tiết</label>
+            <input type="text" id="tfDesc" class="form-control" placeholder="Chi tiết các môn học / lệ phí...">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('createTuitionModal')">Hủy bỏ</button>
+          <button type="submit" class="btn btn-primary">Phát Hành Hóa Đơn</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- L. Modal Thanh Toán Học Phí VietQR (Student) -->
+  <div id="payTuitionModal" class="modal-overlay hidden">
+    <div class="modal-container" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3 style="font-size: 1.1rem; font-weight: 700;">💳 Cổng Thanh Toán Học Phí Trực Tuyến</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('payTuitionModal')">✕</button>
+      </div>
+      <div class="modal-body" style="text-align: center;">
+        <input type="hidden" id="payTuitionId">
+        <div id="payTuitionTitle" style="font-weight: 700; font-size: 1rem; margin-bottom: 0.35rem;"></div>
+        <div id="payTuitionAmount" style="font-size: 1.65rem; font-weight: 800; color: var(--primary); margin-bottom: 1rem;" class="tabular-nums"></div>
+        <div style="background: var(--bg-subtle); border: 1px dashed var(--border-color); border-radius: var(--radius-lg); padding: 1.25rem; margin-bottom: 1rem;">
+          <!-- Simulated VietQR SVG -->
+          <svg width="140" height="140" viewBox="0 0 120 120" style="background: white; padding: 8px; border-radius: 10px; border: 1px solid #e2e8f0; margin-bottom: 0.75rem;">
+            <rect x="8" y="8" width="28" height="28" fill="none" stroke="#0f172a" stroke-width="5"/>
+            <rect x="16" y="16" width="12" height="12" fill="#2563eb"/>
+            <rect x="84" y="8" width="28" height="28" fill="none" stroke="#0f172a" stroke-width="5"/>
+            <rect x="92" y="16" width="12" height="12" fill="#2563eb"/>
+            <rect x="8" y="84" width="28" height="28" fill="none" stroke="#0f172a" stroke-width="5"/>
+            <rect x="16" y="92" width="12" height="12" fill="#2563eb"/>
+            <rect x="46" y="12" width="8" height="8" fill="#0f172a"/>
+            <rect x="62" y="12" width="10" height="10" fill="#0f172a"/>
+            <rect x="46" y="30" width="12" height="8" fill="#0f172a"/>
+            <rect x="48" y="48" width="24" height="24" rx="4" fill="#2563eb"/>
+            <text x="60" y="64" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">QR</text>
+            <rect x="12" y="48" width="10" height="18" fill="#0f172a"/>
+            <rect x="28" y="54" width="10" height="10" fill="#0f172a"/>
+            <rect x="84" y="48" width="12" height="12" fill="#0f172a"/>
+            <rect x="100" y="60" width="12" height="14" fill="#0f172a"/>
+            <rect x="46" y="84" width="14" height="10" fill="#0f172a"/>
+            <rect x="68" y="84" width="12" height="12" fill="#0f172a"/>
+            <rect x="88" y="88" width="20" height="20" fill="#0f172a"/>
+            <rect x="48" y="100" width="28" height="8" fill="#0f172a"/>
+          </svg>
+          <div style="font-size: 0.8rem; color: var(--text-muted);">
+            Quét mã <strong>VietQR</strong> bằng ứng dụng Ngân hàng hoặc bấm nút xác nhận bên dưới để hoàn tất thanh toán mô phỏng tức thì.
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="closeModal('payTuitionModal')">Đóng</button>
+        <button type="button" class="btn btn-success" onclick="confirmPayTuition()">✓ Xác Nhận Đã Chuyển Khoản</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- M. Modal Đăng Tải Tài Liệu Học Tập (Instructor / Admin) -->
+  <div id="createMaterialModal" class="modal-overlay hidden">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 style="font-size: 1.1rem; font-weight: 700;">Đăng Tải Tài Liệu &amp; Đề Cương Môn Học</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('createMaterialModal')">✕</button>
+      </div>
+      <form id="createMaterialForm" onsubmit="handleCreateMaterial(event)">
+        <div class="modal-body">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label for="matCourseId">Môn học *</label>
+              <select id="matCourseId" class="form-control" required></select>
+            </div>
+            <div class="form-group">
+              <label for="matCategory">Phân loại</label>
+              <select id="matCategory" class="form-control">
+                <option value="Syllabus">Đề cương (Syllabus)</option>
+                <option value="Slide">Slide bài giảng</option>
+                <option value="Lab">Bài tập thực hành (Lab)</option>
+                <option value="Reference">Tài liệu tham khảo</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="matTitle">Tiêu đề tài liệu *</label>
+            <input type="text" id="matTitle" class="form-control" placeholder="VD: Slide Tuần 5 - Dependency Injection &amp; Repository Pattern" required>
+          </div>
+          <div class="form-group">
+            <label for="matFile">Chọn tệp tài liệu thật từ máy tính (PDF, DOCX, PPTX, XLSX, HTML, CS, SQL, ZIP - Tối đa 25MB) *</label>
+            <input type="file" id="matFile" class="form-control" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.md,.html,.htm,.cs,.sql,.json,.zip,.rar,.png,.jpg,.jpeg" required style="padding: 0.5rem;">
+            <small id="matFileInfo" style="color: var(--text-muted); font-size: 0.75rem; display: block; margin-top: 4px;">Tệp sẽ được lưu trực tiếp trên máy chủ trường để sinh viên xem và tải xuống.</small>
+          </div>
+          <div class="form-group">
+            <label for="matDesc">Mô tả ngắn</label>
+            <textarea id="matDesc" class="form-control" rows="2" placeholder="Nội dung chính của tài liệu..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('createMaterialModal')">Hủy bỏ</button>
+          <button type="submit" class="btn btn-primary">Đăng Tải Tài Liệu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- N. Modal Cập Nhật Điểm Rèn Luyện (Admin) -->
+  <div id="upsertConductModal" class="modal-overlay hidden">
+    <div class="modal-container" style="max-width: 500px;">
+      <div class="modal-header">
+        <h3 style="font-size: 1.1rem; font-weight: 700;">Cập Nhật Điểm Rèn Luyện Sinh Viên</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('upsertConductModal')">✕</button>
+      </div>
+      <form id="upsertConductForm" onsubmit="handleUpsertConduct(event)">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="cdStudentId">Sinh viên *</label>
+            <select id="cdStudentId" class="form-control" required></select>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label for="cdSemester">Học kỳ *</label>
+              <input type="text" id="cdSemester" class="form-control" value="Fall 2026" required>
+            </div>
+            <div class="form-group">
+              <label for="cdScore">Điểm rèn luyện (0 - 100) *</label>
+              <input type="number" id="cdScore" class="form-control" min="0" max="100" value="85" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="cdSummary">Chi tiết hoạt động cộng/trừ điểm</label>
+            <textarea id="cdSummary" class="form-control" rows="3" placeholder="VD: Tham gia CLB IT (+10đ), Tình nguyện (+10đ), Chấp hành nội quy tốt (+65đ)..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('upsertConductModal')">Hủy bỏ</button>
+          <button type="submit" class="btn btn-primary">Lưu Điểm Rèn Luyện</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- O. Modal Xem Trước Tài Liệu & Mã Nguồn Trực Tiếp (In-App Document & Code Viewer) -->
+  <div id="materialPreviewModal" class="modal-overlay hidden">
+    <div class="modal-container" style="max-width: 960px; width: 95%;">
+      <div class="modal-header">
+        <div style="min-width: 0;">
+          <h3 id="mpTitle" style="font-size: 1.05rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Xem trước tài liệu</h3>
+          <div id="mpMeta" style="font-size: 0.76rem; color: var(--text-muted); margin-top: 2px;"></div>
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center; flex-shrink: 0;">
+          <button type="button" id="mpCopyBtn" class="btn btn-outline btn-sm hidden" onclick="copyPreviewCode()">📋 Sao chép</button>
+          <a id="mpFullscreenLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">📖 Mở toàn màn hình</a>
+          <a id="mpDownloadLink" href="#" download class="btn btn-primary btn-sm">⬇️ Tải xuống</a>
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('materialPreviewModal')">✕</button>
+        </div>
+      </div>
+      <div class="modal-body" id="mpBody" style="padding: 0; max-height: 75vh; overflow: auto; background: var(--bg-subtle);">
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       4. CLIENT JAVASCRIPT: LOGIC, ROUTER & CLIENT-SIDE VIEWS
+       ========================================================================= -->
+  <script src="/js/app.js?v=2026g"></script>
+</body>
+</html>

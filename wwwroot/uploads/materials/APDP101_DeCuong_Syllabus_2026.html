@@ -1,0 +1,138 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Đề cương chi tiết môn học APDP101 - BTEC</title>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; max-width: 960px; margin: 32px auto; padding: 0 28px 60px; line-height: 1.65; color: #1e293b; background: #fff; }
+  .doc-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid #1e3a8a; padding-bottom: 16px; margin-bottom: 24px; }
+  .badge { display: inline-block; background: #dbeafe; color: #1d4ed8; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; }
+  h1 { color: #0f172a; font-size: 24px; margin: 10px 0 4px; }
+  h2 { color: #1e3a8a; font-size: 18px; margin-top: 28px; border-left: 4px solid #2563eb; padding-left: 10px; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0 20px; font-size: 14px; }
+  th, td { border: 1px solid #cbd5e1; padding: 9px 12px; text-align: left; vertical-align: top; }
+  th { background: #eff6ff; color: #1e3a8a; font-weight: 700; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 20px; font-size: 14px; }
+  .rubric-p { color: #0369a1; font-weight: 700; }
+  .rubric-m { color: #047857; font-weight: 700; }
+  .rubric-d { color: #6d28d9; font-weight: 700; }
+  .note-box { background: #fffbeb; border-left: 4px solid #f59e0b; padding: 12px 16px; border-radius: 6px; font-size: 14px; margin: 16px 0; }
+  @media print { body { margin: 0; padding: 12px; } }
+</style>
+</head>
+<body>
+  <div class="doc-header">
+    <div>
+      <span class="badge">BTEC FPT • CHƯƠNG TRÌNH ĐÀO TẠO KỸ THUẬT PHẦN MỀM</span>
+      <h1>ĐỀ CƯƠNG CHI TIẾT MÔN HỌC (COURSE SYLLABUS)</h1>
+      <div style="color:#475569; font-weight:600;">APDP101 – Advanced Programming &amp; Design Patterns</div>
+    </div>
+    <div style="text-align:right; font-size:13px; color:#64748b;">
+      <div><strong>Mã học phần:</strong> APDP101</div>
+      <div><strong>Phiên bản:</strong> 2026.2 (Fall 2026)</div>
+      <div><strong>Trình độ:</strong> HND Level 5</div>
+    </div>
+  </div>
+
+  <div class="info-grid">
+    <div><strong>Số tín chỉ:</strong> 4 Tín chỉ (60 giờ: 30h Lý thuyết + 30h Thực hành Lab)</div>
+    <div><strong>Môn học tiên quyết:</strong> PROG101 (Programming Fundamentals with C#)</div>
+    <div><strong>Chuyên ngành:</strong> Software Engineering (SE)</div>
+    <div><strong>Giảng viên phụ trách:</strong> Dr. Alan Turing (Khoa CNTT)</div>
+    <div><strong>Công cụ &amp; Nền tảng:</strong> .NET 8/10, C# 12, ASP.NET Core, UML (Draw.io/Mermaid)</div>
+    <div><strong>Điều kiện dự thi:</strong> Tham dự tối thiểu 80% số buổi (vắng &le; 3/15 buổi)</div>
+  </div>
+
+  <h2>1. Mô tả tóm tắt môn học</h2>
+  <p>Học phần <strong>Advanced Programming &amp; Design Patterns (APDP101)</strong> trang bị cho sinh viên tư duy thiết kế phần mềm ở cấp độ doanh nghiệp (Enterprise Software Engineering). Sinh viên sẽ đi sâu vào lập trình hướng đối tượng nâng cao, 5 nguyên tắc thiết kế <strong>SOLID</strong>, kiến trúc phân lớp <strong>Clean Architecture</strong> và cách lựa chọn, cài đặt các mẫu thiết kế kinh điển của nhóm Gang of Four (Creational, Structural, Behavioral Patterns) bằng ngôn ngữ C#/.NET.</p>
+
+  <h2>2. Chuẩn đầu ra học phần &amp; Ma trận tiêu chí chấm điểm (BTEC Rubric)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:18%">Chuẩn đầu ra (LO)</th>
+        <th style="width:27%"><span class="rubric-p">Pass (4.0 – 6.4)</span></th>
+        <th style="width:27%"><span class="rubric-m">Merit (6.5 – 7.9)</span></th>
+        <th style="width:28%"><span class="rubric-d">Distinction (8.0 – 10.0)</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>LO1:</strong> Đặc điểm OOP &amp; Nguyên tắc SOLID</td>
+        <td><strong>P1:</strong> Trình bày được 4 tính chất OOP và mối quan hệ giữa các lớp (Association, Aggregation, Composition, Inheritance).</td>
+        <td><strong>M1:</strong> Phân tích ưu nhược điểm và minh họa cách áp dụng 5 nguyên tắc SOLID để giảm sự phụ thuộc chặt (Tight Coupling).</td>
+        <td><strong>D1:</strong> Đánh giá phản biện một kiến trúc mã nguồn thực tế và đề xuất tái cấu trúc (Refactoring) theo Clean Code.</td>
+      </tr>
+      <tr>
+        <td><strong>LO2:</strong> Thiết kế hệ thống với UML</td>
+        <td><strong>P2:</strong> Vẽ được sơ đồ lớp (Class Diagram) và sơ đồ tuần tự (Sequence Diagram) cho bài toán quản lý sinh viên.</td>
+        <td><strong>M2:</strong> Ánh xạ chính xác các Interface, Abstract Class và Design Patterns từ sơ đồ UML sang mã nguồn C#.</td>
+        <td><strong>D2:</strong> Thiết kế kiến trúc đa tầng tách biệt hoàn toàn Domain, Application, Infrastructure và Presentation.</td>
+      </tr>
+      <tr>
+        <td><strong>LO3:</strong> Cài đặt Design Patterns</td>
+        <td><strong>P3:</strong> Cài đặt thành công ít nhất 3 mẫu thiết kế thuộc 3 nhóm: Factory, Repository và Strategy Pattern.</td>
+        <td><strong>M3:</strong> Kết hợp nhuần nhuyễn Dependency Injection (DI Container) với các Pattern để mở rộng nghiệp vụ không cần sửa code cũ.</td>
+        <td><strong>D3:</strong> Tối ưu hóa tính bảo trì, xử lý đồng thời an toàn luồng (Thread-safe) và viết bộ kiểm thử tự động (Automated Test Suite).</td>
+      </tr>
+      <tr>
+        <td><strong>LO4:</strong> Đánh giá &amp; Bảo vệ đồ án</td>
+        <td><strong>P4:</strong> Trình bày sản phẩm chạy ổn định các luồng CRUD, xác thực JWT và phân quyền RBAC.</td>
+        <td><strong>M4:</strong> Chứng minh tính đúng đắn qua kịch bản kiểm thử nghiệp vụ (trùng lịch, vượt sĩ số, tiên quyết).</td>
+        <td><strong>D4:</strong> Bảo vệ xuất sắc giải pháp kiến trúc, phân tích Trade-offs và khả năng mở rộng lên Microservices/SQL Server.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>3. Kế hoạch giảng dạy chi tiết (15 Buổi học)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:10%">Buổi</th>
+        <th style="width:45%">Nội dung lý thuyết</th>
+        <th style="width:45%">Bài tập thực hành (Lab / Workshop)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Buổi 1</td><td>Tổng quan môn học, OOP nâng cao: Abstract Class vs Interface, Polymorphism</td><td>Lab 01: Mô hình hóa phân cấp User (Admin, Instructor, Student)</td></tr>
+      <tr><td>Buổi 2</td><td>Quan hệ giữa các lớp trong UML: Association, Aggregation, Composition</td><td>Vẽ Class Diagram chuẩn UML 2.5 cho hệ thống SIMS</td></tr>
+      <tr><td>Buổi 3</td><td>Nguyên tắc SOLID (Phần 1): SRP &amp; OCP – Viết code dễ mở rộng</td><td>Lab 02: Refactor lớp God-Class vi phạm SRP thành các Service chuyên biệt</td></tr>
+      <tr><td>Buổi 4</td><td>Nguyên tắc SOLID (Phần 2): LSP, ISP &amp; DIP – Đảo ngược sự phụ thuộc</td><td>Tách nhỏ Interface &amp; cấu hình Dependency Injection trong .NET</td></tr>
+      <tr><td>Buổi 5</td><td>Creational Patterns: Singleton, Factory Method &amp; Abstract Factory</td><td>Cài đặt <code>UserFactory</code> tự động sinh mã SV và đối tượng theo Role</td></tr>
+      <tr><td>Buổi 6</td><td>Creational Patterns: Builder &amp; Prototype Pattern</td><td>Xây dựng Query/Report Builder cho hệ thống thống kê đào tạo</td></tr>
+      <tr><td>Buổi 7</td><td>Structural Patterns: Adapter, Facade &amp; Decorator</td><td>Áp dụng Decorator cho Logging &amp; Caching trên Service</td></tr>
+      <tr><td>Buổi 8</td><td>Repository Pattern &amp; Unit of Work – Tách biệt tầng dữ liệu</td><td>Cài đặt Generic <code>IRepository&lt;T&gt;</code> an toàn luồng với ConcurrentDictionary</td></tr>
+      <tr><td>Buổi 9</td><td>Behavioral Patterns: Strategy Pattern &amp; Specification Pattern</td><td>Lab 03: Xây dựng chuỗi <code>IEnrollmentRuleStrategy</code> kiểm tra đăng ký tín chỉ</td></tr>
+      <tr><td>Buổi 10</td><td>Behavioral Patterns: Observer, Mediator &amp; Command Pattern</td><td>Thiết kế hệ thống thông báo tự động khi có điểm mới / duyệt đơn</td></tr>
+      <tr><td>Buổi 11</td><td>Clean Architecture &amp; ASP.NET Core Web API chuẩn RESTful</td><td>Xây dựng Controllers, DTOs và <code>ApiResponse&lt;T&gt;</code> đồng nhất</td></tr>
+      <tr><td>Buổi 12</td><td>Bảo mật ứng dụng: PBKDF2 Password Hashing, JWT Bearer &amp; RBAC</td><td>Cài đặt <code>JwtAuthenticationMiddleware</code> và <code>AuthorizeRoleAttribute</code></td></tr>
+      <tr><td>Buổi 13</td><td>Kiểm thử tự động (Unit Testing &amp; Architecture Verification)</td><td>Viết bộ Test Suite kiểm chứng Factory, Strategy, Auth và Enrollment</td></tr>
+      <tr><td>Buổi 14</td><td>Review Assignment, tối ưu UI/UX &amp; kiểm tra lỗi bảo mật</td><td>Chấm tiến độ đồ án (Checkpoint) &amp; góp ý sửa lỗi trực tiếp</td></tr>
+      <tr><td>Buổi 15</td><td>Bảo vệ Đồ án Cuối môn (Final Defense) &amp; Đánh giá tổng kết</td><td>Demo trực tiếp sản phẩm SIMS &amp; vấn đáp kiến trúc SOLID</td></tr>
+    </tbody>
+  </table>
+
+  <h2>4. Cơ cấu tính điểm &amp; Quy định học vụ</h2>
+  <table>
+    <thead><tr><th>Thành phần điểm</th><th>Trọng số</th><th>Hình thức đánh giá</th></tr></thead>
+    <tbody>
+      <tr><td>Điểm Chuyên cần (Attendance)</td><td><strong>10%</strong></td><td>Điểm danh trực tuyến từng buổi học (Nghỉ quá 20% = Cấm thi)</td></tr>
+      <tr><td>Bài tập thực hành (Lab / Assignment 1)</td><td><strong>40%</strong></td><td>Báo cáo thiết kế UML + Giải thích nguyên tắc SOLID &amp; Code Lab</td></tr>
+      <tr><td>Đồ án &amp; Thi kết thúc môn (Final Project)</td><td><strong>50%</strong></td><td>Hoàn thiện hệ thống SIMS hoàn chỉnh + Bảo vệ vấn đáp trực tiếp</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note-box">
+    <strong>Quy định chống đạo văn (Academic Integrity):</strong> Sinh viên phải tự viết mã nguồn và hiểu rõ từng dòng code trong đồ án. Mọi hành vi sao chép mã nguồn không trích dẫn hoặc không giải thích được khi vấn đáp sẽ bị đánh giá <strong>Fail (0 điểm)</strong>.
+  </div>
+
+  <h2>5. Giáo trình &amp; Tài liệu tham khảo chính</h2>
+  <ol>
+    <li>Robert C. Martin (2017), <em>Clean Architecture: A Craftsman's Guide to Software Structure and Design</em>, Prentice Hall.</li>
+    <li>Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides (1994), <em>Design Patterns: Elements of Reusable Object-Oriented Software (GoF)</em>, Addison-Wesley.</li>
+    <li>Martin Fowler (2002), <em>Patterns of Enterprise Application Architecture</em>, Addison-Wesley.</li>
+    <li>Microsoft Documentation (2026), <em>ASP.NET Core &amp; C# Enterprise Architecture Guides</em>.</li>
+  </ol>
+</body>
+</html>

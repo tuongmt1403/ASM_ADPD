@@ -1,0 +1,172 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Slide Bài giảng: 5 Nguyên tắc SOLID &amp; Clean Architecture</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #0b1120; color: #f1f5f9; margin: 0; padding: 24px 20px 60px; }
+  .deck-nav { position: sticky; top: 10px; z-index: 20; max-width: 920px; margin: 0 auto 24px; background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(10px); border: 1px solid #334155; border-radius: 12px; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; }
+  .deck-nav a { color: #38bdf8; text-decoration: none; font-size: 13px; font-weight: 600; margin-left: 12px; }
+  .slide { background: #131c31; border: 1px solid #24324d; border-radius: 18px; padding: 34px 38px; max-width: 920px; margin: 0 auto 28px; box-shadow: 0 16px 36px rgba(0,0,0,0.4); position: relative; }
+  .slide-num { position: absolute; top: 18px; right: 24px; font-size: 12px; font-weight: 700; color: #64748b; background: #0f172a; padding: 4px 10px; border-radius: 99px; border: 1px solid #24324d; }
+  h1 { color: #ffffff; font-size: 28px; margin: 10px 0 8px; }
+  h2 { color: #38bdf8; font-size: 22px; margin-top: 0; border-bottom: 1px solid #24324d; padding-bottom: 10px; }
+  p, li { color: #cbd5e1; line-height: 1.65; font-size: 15px; }
+  .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
+  .code-box { background: #020617; border-radius: 10px; padding: 14px 16px; border: 1px solid #1e293b; overflow-x: auto; }
+  .code-bad { border-top: 3px solid #ef4444; }
+  .code-good { border-top: 3px solid #10b981; }
+  .code-label { font-size: 12px; font-weight: 800; text-transform: uppercase; margin-bottom: 8px; display: block; }
+  .label-bad { color: #f87171; }
+  .label-good { color: #34d399; }
+  pre { margin: 0; font-family: 'Cascadia Code', Consolas, monospace; font-size: 12.8px; color: #e2e8f0; line-height: 1.55; }
+  .layer-box { padding: 12px 18px; border-radius: 10px; margin-bottom: 10px; font-weight: 600; display: flex; justify-content: space-between; }
+  @media (max-width: 760px) { .compare-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <div class="deck-nav">
+    <strong style="color:#fff; font-size:14px;">📽️ APDP101 • SOLID &amp; Clean Architecture (7 Slides)</strong>
+    <div>
+      <a href="#s1">S</a><a href="#s2">O</a><a href="#s3">L</a><a href="#s4">I</a><a href="#s5">D</a><a href="#s6">Clean Arch</a><a href="#s7">Ôn tập</a>
+    </div>
+  </div>
+
+  <!-- SLIDE 1: COVER -->
+  <div class="slide" style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);">
+    <span class="slide-num">SLIDE 1 / 7</span>
+    <span style="color:#93c5fd; font-weight:700; font-size:13px; letter-spacing:0.08em;">BTEC SOFTWARE ENGINEERING • APDP101</span>
+    <h1>5 NGUYÊN TẮC SOLID &amp; KIẾN TRÚC CLEAN ARCHITECTURE TRONG C#</h1>
+    <p style="font-size:16px; color:#e0f2fe;">Giảng viên: <strong>Dr. Alan Turing</strong> • Học kỳ Fall 2026</p>
+    <ul style="margin-top:18px;">
+      <li>Hiểu bản chất vì sao mã nguồn bị "thối rữa" (Code Rot, Tight Coupling, Fragility).</li>
+      <li>So sánh trực tiếp <strong>Bad Code vs Good Code</strong> cho từng nguyên tắc S-O-L-I-D.</li>
+      <li>Ánh xạ trực tiếp vào đồ án thực tế <strong>Student Information Management System (SIMS)</strong>.</li>
+    </ul>
+  </div>
+
+  <!-- SLIDE 2: SRP -->
+  <div class="slide" id="s1">
+    <span class="slide-num">SLIDE 2 / 7</span>
+    <h2>1. S – Single Responsibility Principle (Đơn trách nhiệm)</h2>
+    <p><em>"Một class chỉ nên có <strong>một lý do duy nhất</strong> để thay đổi."</em> (Robert C. Martin)</p>
+    <div class="compare-grid">
+      <div class="code-box code-bad">
+        <span class="code-label label-bad">✕ VI PHẠM SRP (God Class)</span>
+<pre>public class UserManager {
+  public void Register(User u) {
+    // 1. Băm mật khẩu PBKDF2
+    // 2. Lưu xuống Database
+    // 3. Ký JWT Token
+    // 4. Gửi Email chào mừng
+  }
+}
+// Đổi thuật toán JWT hoặc đổi DB
+// đều phải sửa chung 1 file!</pre>
+      </div>
+      <div class="code-box code-good">
+        <span class="code-label label-good">✓ TUÂN THỦ SRP (Trong dự án SIMS)</span>
+<pre>public class AuthService : IAuthService {
+  private readonly IUserRepository _repo;
+  private readonly IPasswordHasher _hasher;
+  private readonly ITokenService _jwt;
+
+  // Mỗi class chỉ làm đúng 1 nhiệm vụ:
+  // - PasswordHasher: băm PBKDF2
+  // - TokenService: sinh/verify JWT
+  // - UserRepository: lưu trữ User
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: OCP -->
+  <div class="slide" id="s2">
+    <span class="slide-num">SLIDE 3 / 7</span>
+    <h2>2. O – Open/Closed Principle (Đóng sửa đổi, Mở mở rộng)</h2>
+    <p>Khi nhà trường thêm quy định đăng ký tín chỉ mới (VD: <em>Kiểm tra môn tiên quyết</em> hoặc <em>Kiểm tra nợ học phí</em>), ta <strong>không sửa code cũ</strong> mà chỉ <strong>thêm Strategy mới</strong>.</p>
+    <div class="compare-grid">
+      <div class="code-box code-bad">
+        <span class="code-label label-bad">✕ VI PHẠM OCP (Chuỗi if/else khổng lồ)</span>
+<pre>public bool CanEnroll(Student s, Course c) {
+  if (c.IsFull) return false;
+  if (s.AlreadyEnrolled(c)) return false;
+  // Thêm rule mới phải sửa hàm này!
+  if (!s.PassedPrereq(c)) return false;
+  return true;
+}</pre>
+      </div>
+      <div class="code-box code-good">
+        <span class="code-label label-good">✓ TUÂN THỦ OCP (Strategy Pattern)</span>
+<pre>public interface IEnrollmentRuleStrategy {
+  Task&lt;(bool Ok, string Err)&gt; ValidateAsync(
+      StudentUser s, Course c);
+}
+// Thêm rule mới = Tạo class mới implement
+// interface này &amp; đăng ký vào DI Container!
+// EnrollmentValidator KHÔNG CẦN SỬA 1 DÒNG!</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: LSP -->
+  <div class="slide" id="s3">
+    <span class="slide-num">SLIDE 4 / 7</span>
+    <h2>3. L – Liskov Substitution Principle (Thay thế Liskov)</h2>
+    <p>Mọi lớp con (<code>StudentUser</code>, <code>InstructorUser</code>, <code>AdminUser</code>) phải có thể thay thế hoàn toàn lớp cha (<code>User</code>) mà không gây lỗi hành vi hay ném <code>NotImplementedException</code>.</p>
+    <div class="code-box code-good">
+      <span class="code-label label-good">✓ ÁP DỤNG LSP TRONG SIMS DOMAIN</span>
+<pre>public abstract class User : BaseEntity {
+    public string FullName { get; set; }
+    public abstract string GetUserSummary(); // Hợp đồng đa hình rõ ràng
+}
+public class StudentUser : User {
+    public override string GetUserSummary() =&gt; $"Student: {FullName} ({StudentCode})";
+}
+public class InstructorUser : User {
+    public override string GetUserSummary() =&gt; $"Instructor: {FullName} ({Department})";
+}
+// TokenService nhận tham số User (base) và gọi user.GetUserSummary() an toàn 100%!</pre>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: ISP & DIP -->
+  <div class="slide" id="s4">
+    <span class="slide-num">SLIDE 5 / 7</span>
+    <h2>4 &amp; 5. ISP (Phân tách Interface) &amp; DIP (Đảo ngược phụ thuộc)</h2>
+    <ul id="s5">
+      <li><strong>ISP (Interface Segregation):</strong> Không tạo 1 <code>ISuperService</code> chứa 50 hàm. Tách rõ thành <code>IAuthService</code>, <code>IUserService</code>, <code>ICourseService</code>, <code>IExamScheduleService</code>, <code>ITuitionFeeService</code>.</li>
+      <li><strong>DIP (Dependency Inversion):</strong> Tầng cao (Controller, Service) không dùng <code>new UserRepository()</code> mà phụ thuộc vào Interface <code>IUserRepository</code> được ASP.NET Core DI Container tiêm qua Constructor.</li>
+    </ul>
+    <div class="code-box code-good" style="margin-top:12px;">
+      <span class="code-label label-good">✓ ĐĂNG KÝ DEPENDENCY INJECTION TRONG PROGRAM.CS</span>
+<pre>builder.Services.AddSingleton&lt;IUserRepository, UserRepository&gt;();
+builder.Services.AddScoped&lt;IEnrollmentService, EnrollmentService&gt;();
+// Muốn chuyển từ In-Memory sang SQL Server (EF Core)?
+// Chỉ cần đổi 1 dòng đăng ký DI duy nhất!</pre>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: CLEAN ARCHITECTURE -->
+  <div class="slide" id="s6">
+    <span class="slide-num">SLIDE 6 / 7</span>
+    <h2>Kiến trúc 4 tầng Clean Architecture trong SIMS</h2>
+    <div class="layer-box" style="background:#1e3a8a;"><span>1. Presentation Layer (Controllers + SPA HTML/CSS/JS)</span><span>HTTP / JSON / UI</span></div>
+    <div class="layer-box" style="background:#0f766e;"><span>2. Application / Service Layer (Services + Strategies + Factories)</span><span>Business Rules</span></div>
+    <div class="layer-box" style="background:#4338ca;"><span>3. Domain Layer (Entities + Enums + Value Objects)</span><span>Core Models</span></div>
+    <div class="layer-box" style="background:#334155;"><span>4. Infrastructure Layer (Repositories + Security PBKDF2/JWT)</span><span>Storage &amp; Crypto</span></div>
+  </div>
+
+  <!-- SLIDE 7: QUIZ -->
+  <div class="slide" id="s7">
+    <span class="slide-num">SLIDE 7 / 7</span>
+    <h2>Câu hỏi ôn tập chuẩn bị vấn đáp (Defense Q&amp;A)</h2>
+    <ol>
+      <li>Tại sao <code>EnrollmentValidator</code> nhận <code>IEnumerable&lt;IEnrollmentRuleStrategy&gt;</code> thay vì viết trực tiếp các câu lệnh <code>if</code>?</li>
+      <li>Nếu cần chuyển kho lưu trữ từ In-Memory sang SQL Server, tầng <code>Services</code> và <code>Controllers</code> có phải sửa code không? Vì sao?</li>
+      <li>Phân biệt vai trò của <strong>Factory Pattern</strong> (<code>UserFactory</code>) và <strong>Strategy Pattern</strong> (<code>IEnrollmentRuleStrategy</code>) trong dự án SIMS.</li>
+    </ol>
+  </div>
+</body>
+</html>

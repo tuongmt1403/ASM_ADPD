@@ -1,0 +1,108 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Giáo trình Lập trình C# căn bản &amp; Hướng đối tượng (PROG101)</title>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; max-width: 920px; margin: 36px auto; padding: 0 26px 60px; line-height: 1.7; color: #1e293b; }
+  h1 { color: #0f172a; border-bottom: 3px solid #10b981; padding-bottom: 10px; font-size: 24px; }
+  h2 { color: #047857; margin-top: 28px; font-size: 19px; }
+  h3 { color: #1e3a8a; font-size: 15.5px; margin-top: 18px; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 16px; border-radius: 10px; overflow-x: auto; font-family: 'Cascadia Code', Consolas, monospace; font-size: 13px; line-height: 1.55; }
+  code { background: #f1f5f9; color: #0f172a; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+  pre code { background: transparent; color: inherit; padding: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+  th, td { border: 1px solid #cbd5e1; padding: 8px 12px; text-align: left; }
+  th { background: #ecfdf5; color: #065f46; }
+  .exercise { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin-top: 14px; }
+</style>
+</head>
+<body>
+  <h1>GIÁO TRÌNH LẬP TRÌNH C# CĂN BẢN &amp; HƯỚNG ĐỐI TƯỢNG (PROG101)</h1>
+  <p><strong>Biên soạn:</strong> Bộ môn Kỹ thuật Phần mềm – BTEC SIMS &nbsp;|&nbsp; <strong>Phiên bản:</strong> .NET 8 / C# 12</p>
+
+  <h2>Chương 1: Kiểu dữ liệu cốt lõi &amp; Biến trong C#</h2>
+  <table>
+    <thead><tr><th>Kiểu dữ liệu</th><th>Kích thước</th><th>Phạm vi / Mục đích sử dụng</th><th>Ví dụ</th></tr></thead>
+    <tbody>
+      <tr><td><code>int</code></td><td>4 bytes</td><td>Số nguyên thông thường (sĩ số, tín chỉ)</td><td><code>int credits = 4;</code></td></tr>
+      <tr><td><code>double</code></td><td>8 bytes</td><td>Số thực dấu phẩy động (điểm số, GPA)</td><td><code>double gpa = 3.65;</code></td></tr>
+      <tr><td><code>decimal</code></td><td>16 bytes</td><td>Tiền tệ độ chính xác cao (Học phí VNĐ)</td><td><code>decimal fee = 15200000m;</code></td></tr>
+      <tr><td><code>string</code></td><td>Tham chiếu</td><td>Chuỗi ký tự Unicode UTF-16</td><td><code>string code = "STU2026001";</code></td></tr>
+      <tr><td><code>DateTime</code></td><td>8 bytes</td><td>Ngày giờ (Lịch thi, hạn nộp học phí)</td><td><code>DateTime.UtcNow</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Chương 2: 4 Tính chất nền tảng của Lập trình Hướng đối tượng (OOP)</h2>
+  <h3>2.1. Tính Đóng gói (Encapsulation) &amp; Tính Kế thừa (Inheritance)</h3>
+<pre><code>public abstract class Person
+{
+    public string FullName { get; protected set; }
+    private string _passwordHash; // Che giấu dữ liệu nhạy cảm
+
+    protected Person(string fullName, string passwordHash)
+    {
+        FullName = fullName;
+        _passwordHash = passwordHash;
+    }
+
+    public abstract string GetRoleDescription(); // Tính Trừu tượng (Abstraction)
+}
+
+public class Student : Person // Tính Kế thừa (Inheritance)
+{
+    public string StudentCode { get; }
+    public Student(string name, string hash, string code) : base(name, hash)
+        =&gt; StudentCode = code;
+
+    public override string GetRoleDescription() // Tính Đa hình (Polymorphism)
+        =&gt; $"Sinh viên {FullName} - MSSV: {StudentCode}";
+}</code></pre>
+
+  <h2>Chương 3: Collections &amp; Truy vấn LINQ hiện đại</h2>
+  <p><strong>LINQ (Language Integrated Query)</strong> giúp lọc, sắp xếp và thống kê dữ liệu sạch sẽ tương tự SQL ngay trong C#:</p>
+<pre><code>var enrollments = new List&lt;(string Code, double Score, int Credits)&gt;
+{
+    ("PROG101", 8.85, 3),
+    ("APDP101", 8.30, 4),
+    ("DB101",   7.50, 3)
+};
+
+// 1. Lọc các môn đạt Distinction (&gt;= 8.0)
+var distinctions = enrollments
+    .Where(e =&gt; e.Score &gt;= 8.0)
+    .OrderByDescending(e =&gt; e.Score)
+    .ToList();
+
+// 2. Tính điểm trung bình có trọng số tín chỉ
+double weightedAvg = enrollments.Sum(e =&gt; e.Score * e.Credits)
+                   / enrollments.Sum(e =&gt; e.Credits);
+Console.WriteLine($"Điểm TB tích lũy: {weightedAvg:F2} / 10");</code></pre>
+
+  <h2>Chương 4: Xử lý Ngoại lệ (Exception Handling) &amp; Async/Await</h2>
+<pre><code>public async Task&lt;string&gt; ReadSyllabusSafeAsync(string filePath)
+{
+    try
+    {
+        if (!File.Exists(filePath))
+            throw new FileNotFoundException("Không tìm thấy tệp đề cương.", filePath);
+
+        return await File.ReadAllTextAsync(filePath);
+    }
+    catch (FileNotFoundException ex)
+    {
+        Console.WriteLine($"[CẢNH BÁO] {ex.Message}");
+        return string.Empty;
+    }
+}</code></pre>
+
+  <h2>Chương 5: Bài tập tự luyện cuối chương</h2>
+  <div class="exercise">
+    <ol>
+      <li><strong>Bài 1:</strong> Viết lớp <code>GradeCalculator</code> nhận điểm Chuyên cần (10%), Lab (40%), Thi CK (50%), trả về xếp loại <em>Distinction / Merit / Pass / Fail</em> hỗ trợ cả thang điểm 10 và thang 100.</li>
+      <li><strong>Bài 2:</strong> Dùng <code>Dictionary&lt;string, List&lt;Student&gt;&gt;</code> để nhóm danh sách sinh viên theo chuyên ngành (SE, GD, BM) và in ra ngành có đông sinh viên nhất.</li>
+      <li><strong>Bài 3:</strong> Viết hàm bất đồng bộ <code>ExportCsvAsync</code> xuất danh sách sinh viên ra tệp UTF-8 BOM để mở trên Microsoft Excel không bị lỗi font tiếng Việt.</li>
+    </ol>
+  </div>
+</body>
+</html>

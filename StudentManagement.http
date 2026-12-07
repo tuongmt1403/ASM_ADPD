@@ -1,0 +1,138 @@
+### ==============================================================================
+### SIMS - Student Information Management System API Tests
+### Base URL: http://localhost:5000
+### ==============================================================================
+@baseUrl = http://localhost:5000
+
+### 1. Health Check
+GET {{baseUrl}}/api/health
+Accept: application/json
+
+### 2. Login as Default Admin (admin@gmail.com / 123456) -> Generates JWT Token
+# @name loginAdmin
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@gmail.com",
+  "password": "123456"
+}
+
+### Store the returned JWT token
+@adminToken = {{loginAdmin.response.body.data.token}}
+
+### 3. Verify Admin Profile using JWT
+GET {{baseUrl}}/api/auth/me
+Authorization: Bearer {{adminToken}}
+
+### 4. Admin: View All Users (RBAC: Admin, Instructor)
+GET {{baseUrl}}/api/users
+Authorization: Bearer {{adminToken}}
+
+### 5. Admin: Create Role (Requirement 2)
+POST {{baseUrl}}/api/users/roles
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "name": "AcademicAffairs",
+  "description": "Academic Affairs Department Officer",
+  "permissions": ["courses.manage", "enrollments.manage", "reports.view"]
+}
+
+### 6. Admin: List All Roles
+GET {{baseUrl}}/api/users/roles
+Authorization: Bearer {{adminToken}}
+
+### 7. Admin: Create a New Student User (Factory Pattern)
+# @name createStudent
+POST {{baseUrl}}/api/users
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "email": "tranvanb@gmail.com",
+  "password": "Password123!",
+  "fullName": "Tran Van B",
+  "role": "Student",
+  "studentCode": "STU2026999",
+  "major": "Software Engineering",
+  "academicYear": "2024-2028"
+}
+
+@newStudentId = {{createStudent.response.body.data.id}}
+
+### 8. Admin: Create a New Course
+# @name createCourse
+POST {{baseUrl}}/api/courses
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "courseCode": "CS305",
+  "title": "Cloud Computing & Microservices",
+  "description": "Architecting resilient distributed systems on Docker & Kubernetes.",
+  "credits": 4,
+  "maxCapacity": 30,
+  "semester": "Semester 1 - 2026"
+}
+
+@newCourseId = {{createCourse.response.body.data.id}}
+
+### 9. View All Courses
+GET {{baseUrl}}/api/courses
+Authorization: Bearer {{adminToken}}
+
+### 10. Requirement 3: Admin enrolls Student into Course (Strategy Pattern Validation)
+POST {{baseUrl}}/api/enrollments
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "studentId": "{{newStudentId}}",
+  "courseId": "{{newCourseId}}",
+  "remarks": "Assigned by Admin based on curriculum plan"
+}
+
+### 11. Test Duplicate Enrollment Protection (Expect Failure via DuplicateEnrollmentStrategy)
+POST {{baseUrl}}/api/enrollments
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "studentId": "{{newStudentId}}",
+  "courseId": "{{newCourseId}}",
+  "remarks": "Duplicate attempt should be rejected"
+}
+
+### 12. Admin: View All Enrollments
+GET {{baseUrl}}/api/enrollments
+Authorization: Bearer {{adminToken}}
+
+### 13. Login as Student
+# @name loginStudent
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "student@gmail.com",
+  "password": "123456"
+}
+
+@studentToken = {{loginStudent.response.body.data.token}}
+
+### 14. Student Views Their Enrolled Courses
+GET {{baseUrl}}/api/enrollments/my-courses
+Authorization: Bearer {{studentToken}}
+
+### 15. Student Attempts Unauthorized Admin Action (Expect 403 Forbidden!)
+POST {{baseUrl}}/api/users
+Authorization: Bearer {{studentToken}}
+Content-Type: application/json
+
+{
+  "email": "hacker@gmail.com",
+  "password": "123",
+  "fullName": "Hacker",
+  "role": "Admin"
+}
